@@ -86,7 +86,7 @@ The markup never crops or stretches capsule art, logos or key art; it keeps each
 - A keyboard-accessible image dialog with Escape, arrow keys, and focus restoration.
 - Reduced-motion support and no autoplaying background media.
 - Responsive WebP images, explicit image dimensions, lazy loading below the fold, and locally served fonts.
-- YouTube is contacted only after the visitor chooses to play the trailer.
+- The trailer streams from Steam (the store page's gameplay trailer, HLS) only after the visitor presses play. Browsers that can't play it show a Watch on Steam link. To change it, edit `trailer` in src/config.mjs.
 - No analytics, tracking scripts, signup forms, account system, or payment handling.
 - Structured data (Organization, VideoGame), Open Graph images, canonical URLs and a sitemap on every indexable page.
 

@@ -9,11 +9,19 @@ export const site = {
   demo: null,
   community: 'https://steamcommunity.com/app/4999100/discussions/',
   news: 'https://store.steampowered.com/news/app/4999100/',
-  deckAnnouncement: 'https://steamcommunity.com/games/4999100/announcements/detail/706665070811152533',
+  // The Steam Deck announcement (steamcommunity.com/games/4999100/announcements/detail/706665070811152533) now
+  // redirects to the announcements list, so its button is hidden (Dec 11 2026). Set a working address to show it again.
+  deckAnnouncement: null,
   steamSupport: 'https://help.steampowered.com/',
-  // The trailer that MegaBlast Mayhem's Steam store page links (confirmed by the studio, Dec 11 2026).
-  trailerId: '5NC4f3ytp9U',
-  trailer: 'https://www.youtube.com/watch?v=5NC4f3ytp9U',
+  // The "Gameplay Trailer" hosted on MegaBlast Mayhem's Steam store page (Steam movie 257517139), streamed
+  // from Steam's video servers as HLS. Browsers that can't play it get the Watch on Steam link instead.
+  // If the studio uploads a new store trailer, replace `hls` with the new movie's hls_h264 address.
+  // The YouTube upload (5NC4f3ytp9U) was removed from the site on Dec 11 2026 because it showed "Video unavailable".
+  trailer: {
+    title: 'MegaBlast Mayhem gameplay trailer',
+    hls: 'https://video.akamai.steamstatic.com/store_trailers/4999100/904797058/bc131a5dceae41a38d347baa5743e4bcf3765209/1795337523/hls_264_master.m3u8?t=1795338210',
+    poster: 'megablast-trailer-poster',
+  },
   // The studio asked for the month only (Dec 11 2026), so no exact day appears on the site.
   release: { iso: '2026-10', label: 'October 2026', short: 'Oct 2026' },
   version: '2.0.17',
@@ -59,9 +67,9 @@ export const publicBundles = bundles.filter((bundle) => !bundle.hidden);
 
 // Verdantia Winter Celebration and the Steam Winter Sale (dates from Valve and the studio).
 // endsAt is the moment the homepage and game page switch back to the standard Verdantia Remastered
-// panel in each visitor's browser: the end of January 4, 2027 in Pacific time. No redeploy is needed.
+// panel in each visitor's browser: January 4, 2027 at 10 AM Pacific, when the event ends. No redeploy is needed.
 // announcement: the official Steam announcement for the Winter Celebration (supplied by the studio, Dec 11 2026).
-export const winter = { announcement: 'https://store.steampowered.com/news/app/4999100/view/729183157176239238?l=english', start: '2026-12-17T10:00:00-08:00', end: '2027-01-04', endsAt: '2027-01-05T00:00:00-08:00', label: 'December 17, 2026 at 10 AM Pacific (11 AM Mountain) to January 4, 2027' };
+export const winter = { announcement: 'https://store.steampowered.com/news/app/4999100/view/729183157176239238?l=english', start: '2026-12-17T10:00:00-08:00', end: '2027-01-04', endsAt: '2027-01-04T10:00:00-08:00', label: 'December 17, 2026 at 10 AM Pacific (11 AM Mountain) to January 4, 2027 at 10 AM Pacific (11 AM Mountain)' };
 
 // Primary navigation stays short on purpose. Everything else lives in page links and the footer.
 export const navigation = [

@@ -29,19 +29,41 @@
   const desktop = window.matchMedia('(min-width: 1001px)');
   desktop.addEventListener('change', () => closeMenu());
 
-  // The trailer loads from YouTube's privacy-enhanced domain only after someone presses play.
-  document.querySelectorAll('[data-video]').forEach((frame) => {
+  // The trailer streams from Steam (HLS) only after someone presses play, in the browser's own player.
+  // Safari, iPhone, iPad, Android and current Chrome and Edge play HLS natively. Where a browser can't,
+  // or Steam's stream fails, the frame shows a Watch on Steam link instead. No autoplay on page load.
+  document.querySelectorAll('[data-trailer]').forEach((frame) => {
     const play = frame.querySelector('.video-play');
     if (!play) return;
+    const fallback = () => {
+      const note = document.createElement('div');
+      note.className = 'video-fallback';
+      const text = document.createElement('p');
+      text.textContent = 'This browser can’t play the trailer here.';
+      const link = document.createElement('a');
+      link.className = 'button';
+      link.href = frame.dataset.trailerFallback;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Watch on Steam';
+      note.append(text, link);
+      frame.replaceChildren(note);
+    };
     play.addEventListener('click', () => {
-      const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${frame.dataset.video}?autoplay=1&rel=0`;
-      iframe.title = frame.dataset.videoTitle || 'Trailer';
-      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-      iframe.allowFullscreen = true;
-      frame.replaceChildren(iframe);
-      iframe.focus();
+      const video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.poster = frame.dataset.trailerPoster;
+      video.setAttribute('aria-label', frame.dataset.trailerTitle || 'Trailer');
+      let failed = false;
+      const fail = () => { if (!failed) { failed = true; fallback(); } };
+      video.addEventListener('error', fail);
+      video.src = frame.dataset.trailer;
+      frame.replaceChildren(video);
+      video.focus();
+      const started = video.play();
+      if (started && started.catch) started.catch((error) => { if (error && error.name === 'NotSupportedError') fail(); });
     });
   });
 

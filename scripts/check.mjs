@@ -95,7 +95,7 @@ for (const [file, html] of contents) {
   for (const match of html.matchAll(/store\.steampowered\.com\/bundle\/(\d+)/g)) assert(shownBundles.has(match[1]), `${file.replace(root, '')}: links bundle ${match[1]}, which isn't public`);
   for (const bundle of bundles.filter((item) => item.hidden)) assert(!html.includes(bundle.name), `${file.replace(root, '')}: a hidden bundle appears on the page`);
 }
-assert(/<time datetime="2026-12-17T10:00:00-08:00">/.test(home) && /<time datetime="2027-01-04">/.test(home), 'Winter Celebration dates missing on the homepage');
+assert(/<time datetime="2026-12-17T10:00:00-08:00">/.test(home) && /<time datetime="2027-01-04T10:00:00-08:00">/.test(home), 'Winter Celebration dates missing on the homepage');
 // Nothing unfinished goes live: no title panels standing in for missing artwork, on any page.
 for (const [file, html] of contents) assert(!/data-art-slot|class="art-slot/.test(html), `${file.replace(root, '')}: placeholder artwork panel on a published page`);
 // The bundle's official product name, in text, labels and purchase buttons.
@@ -111,9 +111,12 @@ for (const page of pages) assert(!/fae\s*-?fera/i.test(readFileSync(page, 'utf8'
 const retiredArt = /(megablast-key-art|bamboo-harbor|crystal-caverns|eucalyptus-summit|frostpine-ridge|sunbaked-outback)\b/;
 assert(!files.some((file) => retiredArt.test(file)), 'Retired artwork file is still published');
 for (const page of pages) assert(!retiredArt.test(readFileSync(page, "utf8")), `${page} still uses retired artwork`);
+// The trailer streams from Steam's store trailer; the unavailable YouTube upload stays off the site.
+for (const [page, html] of contents) assert(!/youtube|706665070811152533/i.test(html), `${page} still links YouTube or the Steam Deck announcement that now redirects`);
+assert(game.includes(`data-trailer="${site.trailer.hls}"`) && game.includes('megablast-trailer-poster.webp') && /Watch on Steam/.test(game) && /href="#trailer"/.test(game), 'Game page needs the Steam trailer player, its poster, the Watch on Steam link and the Watch trailer button');
 // After January 4, 2027 the Winter Celebration switches back in the visitor's browser.
-assert(/data-season-end="2027-01-05T00:00:00-08:00"/.test(home) && /data-season="standard"[^>]*hidden/.test(home), 'Homepage needs the standard Verdantia Remastered panel for after the Winter Celebration');
-assert(/data-season-end="2027-01-05T00:00:00-08:00"/.test(game) && !game.includes('data-season="standard"'), 'Game page Winter Celebration needs its end date (its own Verdantia section is the standard view)');
+assert(/data-season-end="2027-01-04T10:00:00-08:00"/.test(home) && /data-season="standard"[^>]*hidden/.test(home), 'Homepage needs the standard Verdantia Remastered panel for after the Winter Celebration');
+assert(/data-season-end="2027-01-04T10:00:00-08:00"/.test(game) && !game.includes('data-season="standard"'), 'Game page Winter Celebration needs its end date (its own Verdantia section is the standard view)');
 assert(readFileSync(join(root, 'assets/js/site.js'), 'utf8').includes('[data-season-end]'), 'Seasonal switch script missing');
 const announcement = 'store.steampowered.com/news/app/4999100/view/729183157176239238';
 for (const [page, label] of [[home, 'homepage'], [game, 'game page'], [read('news.html'), 'news page']]) assert(page.includes(announcement), `Winter Celebration announcement link missing on the ${label}`);
@@ -125,7 +128,7 @@ assert(!band('akatsura').includes('akatsura-gameplay') || band('akatsura').inclu
 const screens = game.indexOf('id="screens-title"') < 0 ? '' : game.slice(game.indexOf('id="screens-title"'), game.indexOf('</section>', game.indexOf('id="screens-title"')));
 assert(!/padmara|lotus-gardens|akatsura/i.test(screens), 'The base-game gallery shows only Verdantia captures');
 assert(game.includes('Online multiplayer is not included'), 'Online multiplayer disclaimer missing');
-assert(game.includes('Unknown') && game.includes('steamcommunity.com/games/4999100/announcements/detail/706665070811152533'), 'Steam Deck section incomplete');
+assert(game.includes('Unknown') && (site.deckAnnouncement ? game.includes(site.deckAnnouncement) : !game.includes('706665070811152533')), 'Steam Deck section incomplete, or its hidden announcement link still shows');
 assert(!/akatsura[\s\S]{0,400}datetime="20/i.test(game.slice(game.indexOf('id="akatsura"'), game.indexOf('id="akatsura"') + 1600)), 'Akatsura must not show a release date');
 assert(padmara.includes('datetime="2026-11-10"'), 'Padmara release date incorrect');
 assert(padmara.includes('Requires MegaBlast Mayhem on Steam'), 'DLC base-game requirement missing');
@@ -146,7 +149,7 @@ console.log(`Deployment: ${(bytes / 1024 / 1024).toFixed(2)} MB. No production d
   const season = { start: attr(html, 'data-season-start'), end: attr(html, 'data-season-end'), soon: attr(html, 'data-label-soon'), live: attr(html, 'data-label-live') };
   const news = { start: attr(newsHtml, 'data-news-start'), end: attr(newsHtml, 'data-news-end') };
   assert.equal(season.start, '2026-12-17T10:00:00-08:00', 'Winter Celebration must start Dec 17, 2026 at 10 AM Pacific');
-  assert.equal(season.end, '2027-01-05T00:00:00-08:00', 'Winter Celebration must end after Jan 4, 2027, Pacific');
+  assert.equal(season.end, '2027-01-04T10:00:00-08:00', 'Winter Celebration must end Jan 4, 2027 at 10 AM Pacific');
   assert.deepEqual(news, { start: season.start, end: season.end }, 'Winter news card dates must match the seasonal section');
   for (const file of pages) {
     const text = contents.get(file).replace(/data-label-live="[^"]*"/g, '');
@@ -167,9 +170,9 @@ console.log(`Deployment: ${(bytes / 1024 / 1024).toFixed(2)} MB. No production d
     ['2026-12-12T12:00:00-07:00', { eventHidden: false, standardHidden: true, eyebrow: season.soon, tag: 'Upcoming', archived: false }],
     ['2026-12-17T09:59:59-08:00', { eventHidden: false, standardHidden: true, eyebrow: season.soon, tag: 'Upcoming', archived: false }],
     ['2026-12-17T10:00:00-08:00', { eventHidden: false, standardHidden: true, eyebrow: season.live, tag: 'On now', archived: false }],
-    ['2027-01-04T23:59:59-08:00', { eventHidden: false, standardHidden: true, eyebrow: season.live, tag: 'On now', archived: false }],
-    ['2027-01-05T00:00:00-08:00', { eventHidden: true, standardHidden: false, eyebrow: 'Seasonal event', tag: null, archived: true }],
+    ['2027-01-04T09:59:59-08:00', { eventHidden: false, standardHidden: true, eyebrow: season.live, tag: 'On now', archived: false }],
+    ['2027-01-04T10:00:00-08:00', { eventHidden: true, standardHidden: false, eyebrow: 'Seasonal event', tag: null, archived: true }],
   ];
   for (const [iso, expected] of expectations) assert.deepEqual(simulate(iso), expected, `Seasonal switch wrong at ${iso}`);
-  console.log(`PASS: Winter Celebration switch checked at ${expectations.length} moments (before, at the 10 AM PT start, through Jan 4, and after).`);
+  console.log(`PASS: Winter Celebration switch checked at ${expectations.length} moments (before, at the 10 AM PT start, just before and at the Jan 4 10 AM PT end).`);
 }
