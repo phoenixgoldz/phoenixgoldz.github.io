@@ -1,6 +1,6 @@
 # PhoenixGold Game Studios
 
-The official website for **Eucalyptus Edge: MegaBlast Mayhem** and its **Padmara** expansion. A responsive, accessible static site for GitHub Pages, with no production dependencies.
+The official website of PhoenixGold Game Studios, home of **Eucalyptus Edge: MegaBlast Mayhem** and its expansions. A responsive, accessible static site for GitHub Pages, with no production dependencies.
 
 ## Preview and build
 
@@ -24,11 +24,13 @@ The complete deployable site is in `dist/` and is also generated at the reposito
 ```text
 .github/workflows/deploy.yml  Optional, manually triggered Actions deployment
 src/
-  config.mjs                 Steam links and release dates
-  layout.mjs                 Shared document, navigation, and footer
-  components.mjs             Reusable image, button, and gallery markup
-  images.json                Image dimensions for responsive markup
-  pages/                     Home, game, DLC, studio, support, press, policies
+  config.mjs                 Steam links, release status, expansions, bundles, navigation
+  news.mjs                   News entries (newest first)
+  layout.mjs                 Shared document, navigation, footer and structured data
+  components.mjs             Image, artwork slot, button, badge and trailer markup
+  blocks.mjs                 Expansion cards, news cards, bundle comparison, Steam Deck
+  images.json                Image dimensions for responsive markup (npm run art updates it)
+  pages/                     Home, game, Padmara, news, studio, support, press, policies
   content/                   Existing legal and health policy text
 public/
   assets/css/site.css        Shared visual system and responsive layouts
@@ -39,7 +41,8 @@ public/
   robots.txt
 scripts/
   build.mjs                  Static page generation
-  check.mjs                  Navigation, links, images, and content checks
+  check.mjs                  Navigation, links, images, product facts and forbidden claims
+  register-art.mjs           Registers artwork dropped into public/assets/images
   serve.mjs                  Local preview server
 dist/                        Generated, ready-to-publish site
 index.html, *.html           Generated root pages for branch-based GitHub Pages
@@ -49,13 +52,31 @@ assets/, pages/              Generated root assets and legacy redirects
 
 Keep navigation changes in `src/config.mjs` and `src/layout.mjs`. Every page, including policy pages and legacy routes, is generated with the same header and footer. Edit `src/` or `public/`, then rebuild. Do not edit generated HTML, `assets/`, `pages/`, or `dist/` directly. The check command verifies that the root publication matches every file in `dist/`.
 
-## Release information
+The build is safe to run repeatedly. At the repository root it only replaces or removes files that the previous build published (it reads the old `dist/` list first), it stops instead of overwriting any other file in its way, and it never touches `assets/images/MM_steamCapsules/`. Files it doesn't recognise under `assets/` or `pages/` are left alone and listed as a warning. If you delete `dist/`, restore it with `git checkout -- dist` before building.
 
-- MegaBlast Mayhem: available now; released **October 30, 2026**.
-- Padmara expansion: **coming November 13, 2026**; base game required on Steam.
-- Steam app IDs: base game `4999100`, expansion `5035440`, demo `5016620`.
+The Winter Celebration panel switches back to the standard Verdantia Remastered panel in each visitor's browser after January 4, 2027 (Pacific time), using `winter.endsAt` in `src/config.mjs`. No redeploy is needed. Without JavaScript the Winter panel stays visible.
 
-These dates follow the studio's supplied release schedule. To change the DLC's release messaging when it launches, edit `site.padmara.status` in `src/config.mjs` (for example, `Available from`) and update the page titles, descriptions, and wishlist copy in `src/pages/padmara.mjs` and `src/pages/home.mjs` as appropriate. The site intentionally does not infer a release from a visitor's device clock.
+## Product status and news
+
+All product facts live in `src/config.mjs`. Change a status there and every card, badge, button and page follows:
+
+- `expansions`: `status` is `available`, `coming` or `development`. Coming expansions show a wishlist button and their target date; in-development expansions show no date.
+- `bundles`: a bundle gets a Steam button only when it has a `url` and `status: 'available'`.
+- `site.version`: the current public game version.
+
+To publish news, add an object at the top of `src/news.mjs`. Use `status: 'scheduled'` for dated plans (shown as Upcoming) and `published` for things that have happened. Link each item to its official Steam page or announcement.
+
+Steam app IDs: base game `4999100`, demo `5016620`, Padmara `5035440`, Sylvaria `5035450`, Akatsura `5035460`. Bundles: MegaBlast Mayhem: Explosive Visual Bundle `84588`. Bundles marked `hidden: true` in `config.mjs` stay off every page.
+
+## Adding official artwork
+
+Artwork that hasn't been added yet appears as a styled title panel (`data-art-slot` in the HTML). To add a piece:
+
+1. Copy the file into `public/assets/images/` using the exact file name listed in `docs/ARTWORK.md`. WebP, JPG and PNG all work. Never edit the originals in your artwork library; copy them.
+2. Optional: add a smaller mobile version named `<name>-small.webp` (about 640 px wide).
+3. Run `npm run art`, then `npm run build` and `npm run check`.
+
+The markup never crops or stretches capsule art, logos or key art; it keeps each image's own proportions.
 
 ## Accessibility and performance
 
@@ -66,9 +87,10 @@ These dates follow the studio's supplied release schedule. To change the DLC's r
 - Reduced-motion support and no autoplaying background media.
 - Responsive WebP images, explicit image dimensions, lazy loading below the fold, and locally served fonts.
 - YouTube is contacted only after the visitor chooses to play the trailer.
-- No analytics, signup forms, account system, or payment handling.
+- No analytics, tracking scripts, signup forms, account system, or payment handling.
+- Structured data (Organization, VideoGame), Open Graph images, canonical URLs and a sitemap on every indexable page.
 
-Existing privacy, terms, and health policy wording has been retained with shared styling. Environment-specific metadata and personal-name references from the old portfolio are excluded from the new site.
+Existing privacy, terms, and health policy wording has been retained with shared styling.
 
 ## Deploy
 
@@ -76,7 +98,7 @@ The current site uses GitHub Pages **Deploy from a branch → main → /(root)**
 
 The optional Actions workflow can also build, check, and deploy **only `dist/`**. It runs manually from the Actions tab; it does not compete with normal branch publishing on every push. To use it, set the Pages publishing source to **GitHub Actions** first. The branch deployment does not depend on that optional workflow.
 
-Old root routes (`Studio.dc.html`, `eucalyptus-edge.html`, and `faefera.html`) and previous `/pages/` addresses redirect to the updated site. A shared 404 page handles missing addresses on GitHub Pages.
+Old root routes (`Studio.dc.html` and `eucalyptus-edge.html`) and previous `/pages/` addresses redirect to the updated site. FaeFera is no longer part of the studio's public site (removed Dec 11, 2026; its old files remain in Git history). A shared 404 page handles missing addresses on GitHub Pages.
 
 ## Ownership
 

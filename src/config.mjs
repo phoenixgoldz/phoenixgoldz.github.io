@@ -1,21 +1,76 @@
-// Edit release details here. All pages use this one source of truth.
+// Single source of truth for product facts, store links and release status.
+// Update a status here and every page, card and badge follows.
 export const site = {
   name: 'PhoenixGold Game Studios',
   url: 'https://phoenixgoldz.github.io',
   steam: 'https://store.steampowered.com/app/4999100/',
-  dlc: 'https://store.steampowered.com/app/5035440/',
   demo: 'https://store.steampowered.com/app/5016620/',
   community: 'https://steamcommunity.com/app/4999100/discussions/',
   news: 'https://store.steampowered.com/news/app/4999100/',
-  trailer: 'https://www.youtube.com/watch?v=w6gMkhti-Lo',
-  release: { iso: '2026-10-30', label: 'October 30, 2026', short: 'Oct 30, 2026' },
-  padmara: { iso: '2026-11-13', label: 'November 13, 2026', short: 'Nov 13, 2026', status: 'Coming' },
+  deckAnnouncement: 'https://steamcommunity.com/games/4999100/announcements/detail/706665070811152533',
+  steamSupport: 'https://help.steampowered.com/',
+  // The trailer that MegaBlast Mayhem's Steam store page links (confirmed by the studio, Dec 11 2026).
+  trailerId: '5NC4f3ytp9U',
+  trailer: 'https://www.youtube.com/watch?v=5NC4f3ytp9U',
+  // The studio asked for the month only (Dec 11 2026), so no exact day appears on the site.
+  release: { iso: '2026-10', label: 'October 2026', short: 'Oct 2026' },
+  version: '2.0.17',
+  fullTitle: 'Eucalyptus Edge: MegaBlast Mayhem',
 };
 
+// Status values: 'available' | 'coming' | 'development'
+export const expansions = [
+  {
+    id: 'verdantia', name: 'Verdantia', edition: 'Verdantia Remastered', status: 'available', label: 'Available now',
+    inspiration: 'Australia-inspired', accent: 'verdantia', art: 'verdantia-remastered-capsule', artAlt: 'MegaBlast Mayhem key art: Verdantia fighters charge across a festival arena',
+    summary: 'The original adventure, remastered. Five sun-soaked regions, from Eucalyptus Summit to the Sunbaked Outback, now with a refreshed soundtrack and smoother performance.',
+    included: 'Included with MegaBlast Mayhem', href: 'megablast-mayhem.html#verdantia', action: 'See what’s new',
+  },
+  {
+    id: 'padmara', name: 'Padmara', edition: 'Padmara Expansion', status: 'available', label: 'Available now',
+    inspiration: 'India-inspired', accent: 'padmara', art: 'padmara-key-art', artAlt: 'Padmara expansion key art',
+    summary: 'Lantern-lit palaces, lotus gardens and festival streets. Four new fighters, five new arenas and a brand-new Region Tour.',
+    appId: 5035440, store: 'https://store.steampowered.com/app/5035440/', released: { iso: '2026-11-10', label: 'November 10, 2026' },
+    href: 'padmara.html', action: 'Explore Padmara',
+  },
+  {
+    id: 'sylvaria', name: 'Sylvaria', edition: 'Sylvaria Expansion', status: 'coming', label: 'Coming soon',
+    inspiration: 'Celtic-inspired', accent: 'sylvaria', art: 'sylvaria-capsule', artAlt: 'Sylvaria expansion key art',
+    summary: 'Ancient forests, carved runes and glowing Waystones. A new region of Verdantia to battle through.',
+    appId: 5035450, store: 'https://store.steampowered.com/app/5035450/', target: { iso: '2026-12-17', label: 'December 17, 2026', short: 'Dec 17, 2026' },
+    action: 'Wishlist on Steam',
+  },
+  {
+    id: 'akatsura', name: 'Akatsura', edition: 'Akatsura Expansion', status: 'development', label: 'In development',
+    inspiration: 'Japanese-inspired', accent: 'akatsura', art: 'akatsura-capsule', artAlt: 'Akatsura expansion key art',
+    summary: 'Festival nights, lantern-lit streets and mischievous yōkai. More to share when it’s ready.',
+    appId: 5035460, store: 'https://store.steampowered.com/app/5035460/', action: 'Wishlist on Steam',
+  },
+];
+
+// Bundles shown on the site. Add a bundle here only once the studio is ready to show it publicly
+// (this repository is public). hidden: true keeps an entry off every page.
+export const bundles = [
+  { id: 84588, name: 'MegaBlast Mayhem: Explosive Visual Bundle', shortName: 'Explosive Visual', status: 'available', label: 'Available now', includes: ['verdantia', 'padmara'], art: 'bundle-explosive-visual', url: 'https://store.steampowered.com/bundle/84588/MegaBlast_Mayhem_Explosive_Visual_Bundle/' },
+];
+export const publicBundles = bundles.filter((bundle) => !bundle.hidden);
+
+// Verdantia Winter Celebration and the Steam Winter Sale (dates from Valve and the studio).
+// endsAt is the moment the homepage and game page switch back to the standard Verdantia Remastered
+// panel in each visitor's browser: the end of January 4, 2027 in Pacific time. No redeploy is needed.
+// announcement: the official Steam announcement for the Winter Celebration (supplied by the studio, Dec 11 2026).
+export const winter = { announcement: 'https://store.steampowered.com/news/app/4999100/view/729183157176239238?l=english', start: '2026-12-17T10:00:00-08:00', end: '2027-01-04', endsAt: '2027-01-05T00:00:00-08:00', label: 'December 17, 2026 at 10 AM Pacific (11 AM Mountain) to January 4, 2027' };
+
+// Primary navigation stays short on purpose. Everything else lives in page links and the footer.
 export const navigation = [
   ['home', 'index.html', 'Home'],
   ['game', 'megablast-mayhem.html', 'MegaBlast Mayhem'],
-  ['padmara', 'padmara.html', 'Padmara DLC'],
-  ['studio', 'studio.html', 'Studio'],
-  ['support', 'support.html', 'Support'],
 ];
+
+export const footerGroups = [
+  ['Games', [['megablast-mayhem.html', 'MegaBlast Mayhem'], ['megablast-mayhem.html#expansions', 'Expansions'], ['padmara.html', 'Padmara'], ['megablast-mayhem.html#bundles', 'Bundles']]],
+  ['Studio', [['studio.html', 'About the studio'], ['news.html', 'News'], ['press.html', 'Press &amp; media']]],
+  ['Help', [['support.html', 'Player support'], ['megablast-mayhem.html#steam-deck', 'Steam Deck'], ['health-warning.html', 'Health &amp; safety'], ['privacy.html', 'Privacy'], ['terms.html', 'Terms']]],
+];
+
+export const expansion = (id) => expansions.find((item) => item.id === id);

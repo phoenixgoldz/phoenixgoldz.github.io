@@ -1,14 +1,15 @@
 {
   "name": "phoenixgold-game-studios",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
-  "description": "The official PhoenixGold Game Studios website for MegaBlast Mayhem and the Padmara expansion.",
+  "description": "The official PhoenixGold Game Studios website for MegaBlast Mayhem and its expansions.",
   "engines": { "node": ">=22" },
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
     "dev": "node scripts/serve.mjs",
-    "preview": "node scripts/serve.mjs"
+    "preview": "node scripts/serve.mjs",
+    "art": "node scripts/register-art.mjs"
   }
 }

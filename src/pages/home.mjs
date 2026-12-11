@@ -1,17 +1,91 @@
-import { image, button, icon, sectionHeading, dlcBanner } from '../components.mjs';
+import { image, hasImage, icon, button, steamButton, sectionHeading, status } from '../components.mjs';
+import { expansionGrid, latestNews, seasonalSection } from '../blocks.mjs';
+import { publicBundles as bundles } from '../config.mjs';
+
+const explosive = bundles.find((bundle) => bundle.status === 'available');
+const backdrop = hasImage('library-hero')
+  ? image('library-hero', '', { className: 'hero-backdrop-art', priority: true, sizes: '100vw' })
+  : image('verdantia-remastered-capsule', '', { className: 'hero-backdrop-art is-ambient', sizes: '100vw' });
 
 export default {
-  file: 'index.html', nav: 'home', title: 'MegaBlast Mayhem & Padmara',
-  description: 'Meet PhoenixGold Game Studios. MegaBlast Mayhem is out now on Steam. Discover the Padmara expansion, coming November 13, 2026.',
+  file: 'index.html', nav: 'home', title: 'Extraordinary Worlds. Unforgettable Adventures.',
+  description: 'PhoenixGold Game Studios is an independent studio creating bright, characterful worlds. Play Eucalyptus Edge: MegaBlast Mayhem and its expansions on Steam.',
+  preload: { href: 'assets/images/verdantia-remastered-capsule.webp', srcset: 'assets/images/verdantia-remastered-capsule-small.webp 640w, assets/images/verdantia-remastered-capsule.webp 1232w', sizes: '(max-width: 1000px) 100vw, 56vw' },
+  schema: (site) => [{ '@type': 'WebSite', name: site.name, url: `${site.url}/`, publisher: { '@id': `${site.url}/#studio` } }],
   render: (site) => `
-  <section class="home-hero container" aria-labelledby="hero-title">
-    <div class="hero-copy"><p class="eyebrow"><span class="gold-line"></span>Independent studio. Shared adventures.</p><p class="hero-series">EUCALYPTUS EDGE</p><h1 id="hero-title">MEGABLAST<br><span>MAYHEM.</span></h1><p class="hero-lede">Good friends. Great rivalries.<br>One very explosive festival.</p><p class="hero-description">Grab a controller and enter Verdantia. A colorful arena battler for up to four local players, built for the joy of “one more match.”</p><div class="actions">${button(site.steam, 'Get it on Steam', { external: true })}${button('megablast-mayhem.html', 'Discover the game', { secondary: true })}</div><p class="hero-release"><span class="live-dot"></span>Available now <span class="muted">/ Released ${site.release.short}</span></p></div>
-    <figure class="hero-visual"><div class="hero-art-frame">${image('megablast-key-art', 'The MegaBlast Mayhem fighters gather for an explosive festival in Verdantia', { priority: true, sizes: '(max-width: 760px) 100vw, 60vw' })}<span class="art-corner">PG / 001</span></div><figcaption><span>${icon('controller')} 1–4 local players</span><span>${icon('windows')} Windows PC</span><span class="hero-art-caption">THE FESTIVAL IS OPEN ${icon('arrow')}</span></figcaption></figure>
+  <section class="studio-hero" aria-labelledby="home-title">
+    <div class="hero-backdrop" aria-hidden="true">${backdrop}</div>
+    <div class="container studio-hero-inner">
+      <div class="studio-hero-copy">
+        <p class="eyebrow">PhoenixGold Game Studios</p>
+        <h1 id="home-title" class="display">Extraordinary Worlds.<span>Unforgettable Adventures.</span></h1>
+        <p class="lede">Discover the worlds, characters and adventures created by PhoenixGold Game Studios.</p>
+        <div class="actions">${button('megablast-mayhem.html', 'Explore MegaBlast Mayhem')}${steamButton(site.steam, 'Buy on Steam', { secondary: true })}</div>
+      </div>
+      <figure class="studio-hero-feature">
+        <div class="framed-art">${image('verdantia-remastered-capsule', 'Eucalyptus Edge: MegaBlast Mayhem key art with the game’s fighters and logo', { priority: true, sizes: '(max-width: 1000px) 100vw, 56vw' })}</div>
+        <figcaption>${status('available', 'Available now on Steam')}<span>Eucalyptus Edge: MegaBlast Mayhem</span></figcaption>
+      </figure>
+    </div>
+    <a class="scroll-cue" href="#featured"><span>Featured game</span>${icon('chevron')}</a>
   </section>
-  <div class="game-strip"><div class="container"><span>SMALL STUDIO. <strong>BIG PLAY ENERGY.</strong></span><span>8 FIGHTERS <i>✦</i> 10 ARENAS <i>✦</i> ENDLESS REMATCHES</span></div></div>
-  <section class="section container" id="games">${sectionHeading('Our games / 01', 'A little chaos.<br>A lot to discover.', 'Explore the world of Verdantia, from the festival that started it all to the next stop on the tour.')}<div class="release-grid"><article class="release-card"><a class="release-image" href="megablast-mayhem.html">${image('megablast-key-art', 'Eucalyptus Edge: MegaBlast Mayhem key artwork')}<span class="status"><span class="live-dot"></span>Available now</span><span class="image-arrow">${icon('arrow')}</span></a><div class="release-card-heading"><div><p class="eyebrow">The base game</p><h3><a href="megablast-mayhem.html">MegaBlast Mayhem</a></h3></div><span class="release-year">2026</span></div><p>Four fighters. One shared screen. Turn quick decisions into spectacular chain reactions across five regions.</p><a class="text-link" href="megablast-mayhem.html">Explore the game ${icon('arrow')}</a></article><article class="release-card"><a class="release-image" href="padmara.html">${image('padmara-key-art', 'The Padmara expansion introduces a vibrant new chapter of MegaBlast Mayhem')}<span class="status status-gold">Coming ${site.padmara.short}</span><span class="image-arrow">${icon('arrow')}</span></a><div class="release-card-heading"><div><p class="eyebrow">The first expansion</p><h3><a href="padmara.html">Welcome to Padmara</a></h3></div><span class="release-year">DLC</span></div><p>Beyond the familiar lies a kingdom of lotus gardens, lantern-lit courtyards, and fresh festival rivalries.</p><a class="text-link" href="padmara.html">Meet the expansion ${icon('arrow')}</a></article></div></section>
-  <section class="world-section"><div class="container world-layout"><div class="world-art">${image('eucalyptus-summit', 'Lush eucalyptus forests and suspended paths high above Verdantia')}<span class="art-label">VERDANTIA / EUCALYPTUS SUMMIT</span></div><div class="world-copy"><p class="eyebrow">More than an arena</p><h2>A WORLD WORTH<br><span>PLAYING IN.</span></h2><p>From forest canopies to crystal caverns, every corner of Verdantia brings its own atmosphere to the MegaBlast Festival.</p><p>Find your favorite fighter. Learn the lay of the land. Make a friendly rivalry a little less friendly.</p><a class="text-link" href="megablast-mayhem.html#regions">Take a look around ${icon('arrow')}</a></div></div></section>
-  ${dlcBanner(site)}
-  <section class="section container studio-intro"><div><p class="eyebrow">The people behind the pixels / 02</p><h2>INDEPENDENT AT HEART.<br><span>PLAYFUL BY NATURE.</span></h2></div><div><p>We’re PhoenixGold Game Studios, an independent game studio building character-filled worlds and games that bring people together.</p><p>Our first commercial release, MegaBlast Mayhem, is out now. And the festival is only getting started.</p><a class="text-link" href="studio.html">Get to know the studio ${icon('arrow')}</a></div></section>
-  <section class="container community-callout"><div><p class="eyebrow">Stay in the loop</p><h2>Your next stop: the festival.</h2><p>Follow game news, meet other players, and share your best arena moments.</p></div>${button(site.community, 'Join the Steam community', { external: true, secondary: true })}</section>`,
+
+  ${seasonalSection()}
+
+  <section class="section featured-game" id="featured" aria-labelledby="featured-title">
+    <div class="container featured-layout">
+      <div class="featured-media reveal">
+        <a class="featured-shot" href="megablast-mayhem.html#gameplay">${image('padmara-gameplay', 'Four fighters battling in a Padmara arena in MegaBlast Mayhem', { sizes: '(max-width: 1000px) 100vw, 55vw' })}<span class="media-tag">Gameplay · Padmara expansion</span></a>
+      </div>
+      <div class="featured-copy reveal">
+        <p class="eyebrow">Our current release</p>
+        <h2 id="featured-title">MegaBlast Mayhem</h2>
+        <p class="tagline">Cute fighters. Serious skills. Endless mayhem.</p>
+        <p>Pass a controller to up to three friends, pick your fighters and blast your way through handcrafted arenas across Verdantia. Every round is quick to learn, hard to master and loud in the best way.</p>
+        <ul class="pill-list"><li>${icon('users')}Up to 4 local players</li><li>${icon('robot')}Solo against AI bots</li><li>${icon('map')}Region Tour</li><li>${icon('controller')}Full controller support</li></ul>
+        <div class="actions">${steamButton(site.steam, 'Buy on Steam')}${button(site.demo, 'Play the free demo', { external: true, secondary: true })}</div>
+        <a class="text-link" href="megablast-mayhem.html">Discover the game ${icon('arrow')}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-expansions" aria-labelledby="expansions-title">
+    <div class="container">
+      ${sectionHeading('Expansions', 'Four regions. Four distinct worlds.', 'Every expansion takes MegaBlast Mayhem somewhere new, with its own fighters, arenas and music.', 'expansions-title')}
+      ${expansionGrid()}
+      ${explosive ? `<aside class="bundle-callout reveal"><div>${status('available', 'Bundle · Available now')}<h3>${explosive.name}</h3><p>MegaBlast Mayhem and the Padmara expansion together in one purchase on Steam.</p></div><div class="actions">${steamButton(explosive.url, `Buy ${explosive.name} on Steam`, { secondary: true })}<a class="text-link" href="megablast-mayhem.html#bundles">See what’s included ${icon('arrow')}</a></div></aside>` : ''}
+    </div>
+  </section>
+
+  <section class="section section-news" aria-labelledby="news-title">
+    <div class="container">
+      ${sectionHeading('Latest news', 'From the studio.', '', 'news-title')}
+      ${latestNews(3)}
+      <p class="section-more"><a class="text-link" href="news.html">All news ${icon('arrow')}</a></p>
+    </div>
+  </section>
+
+  <section class="section studio-intro" aria-labelledby="studio-title">
+    <div class="container studio-intro-layout">
+      <div class="studio-intro-art reveal">${image('verdantia-arena', 'The festival arena of Verdantia, lit by fireworks', { sizes: '(max-width: 900px) 100vw, 50vw' })}<span class="media-tag">Official Steam artwork</span></div>
+      <div class="reveal">
+        <p class="eyebrow">The studio</p>
+        <h2 id="studio-title">Independent. Imaginative. Built for play.</h2>
+        <p>PhoenixGold Game Studios is an independent studio creating colorful worlds and characters for players who love to play together. MegaBlast Mayhem began as a university project in 2021 and grew into the studio’s first commercial game.</p>
+        <p>It is the first chapter of Eucalyptus Edge, the studio’s larger flagship world.</p>
+        <a class="text-link" href="studio.html">Our story ${icon('arrow')}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section community" aria-labelledby="community-title">
+    <div class="container community-panel reveal">
+      <div><p class="eyebrow">Join the community</p><h2 id="community-title">Play, share and tell us what you think.</h2><p>Game news, patch notes and player discussions all live on Steam.</p></div>
+      <div class="community-links">
+        <a href="${site.community}" target="_blank" rel="noopener noreferrer">${icon('users')}<span><strong>Steam community</strong>Discussions and feedback</span>${icon('external')}</a>
+        <a href="${site.news}" target="_blank" rel="noopener noreferrer">${icon('star')}<span><strong>Steam news</strong>Announcements and patch notes</span>${icon('external')}</a>
+        <a href="${site.demo}" target="_blank" rel="noopener noreferrer">${icon('controller')}<span><strong>Free demo</strong>Try it before you buy</span>${icon('external')}</a>
+      </div>
+    </div>
+  </section>`,
 };

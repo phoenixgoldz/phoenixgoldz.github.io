@@ -1,12 +1,51 @@
-import { image, button, icon, sectionHeading, galleryItem } from '../components.mjs';
+import { image, button, steamButton, icon, sectionHeading, galleryItem, status } from '../components.mjs';
+import { expansion } from '../config.mjs';
+
+const padmara = expansion('padmara');
+
 export default {
-  file: 'padmara.html', nav: 'padmara', title: 'Padmara Expansion · Coming November 13, 2026',
-  description: 'The MegaBlast Festival heads to Padmara on November 13, 2026. Discover a new region, four fighters, five arenas, and a new Region Tour. Base game required.',
+  file: 'padmara.html', nav: null, slug: 'padmara', title: 'Padmara Expansion · Available Now',
+  description: 'Padmara, the first expansion for Eucalyptus Edge: MegaBlast Mayhem, is available now on Steam. A new India-inspired region with four fighters, five arenas and a new Region Tour.',
+  ogImage: 'og-padmara.jpg', ogAlt: 'Padmara expansion key art',
+  preload: { href: 'assets/images/padmara-world.webp', srcset: 'assets/images/padmara-world-small.webp 640w, assets/images/padmara-world.webp 1920w', sizes: '100vw' },
+  schema: (site) => [{ '@type': 'VideoGame', name: 'Eucalyptus Edge: MegaBlast Mayhem — Padmara Expansion', url: `${site.url}/padmara.html`, image: `${site.url}/assets/images/padmara-key-art.webp`, gamePlatform: 'Windows PC', applicationCategory: 'Game', datePublished: padmara.released.iso, publisher: { '@id': `${site.url}/#studio` }, isPartOf: { '@type': 'VideoGame', name: site.fullTitle, url: `${site.url}/megablast-mayhem.html` }, offers: { '@type': 'Offer', url: padmara.store, availability: 'https://schema.org/InStock' } }],
   render: (site) => `
-  <section class="padmara-hero">${image('padmara-world', 'A golden sunset over the royal palaces and lanterns of Padmara', { className: 'padmara-hero-art', priority: true, sizes: '100vw' })}<div class="padmara-shade"></div><div class="container padmara-hero-content"><a class="breadcrumb" href="megablast-mayhem.html">MegaBlast Mayhem / Expansion</a><span class="status status-gold">${site.padmara.status} <time datetime="${site.padmara.iso}">${site.padmara.label}</time></span><p class="hero-series">MEGABLAST MAYHEM · THE FIRST EXPANSION</p><h1>WELCOME TO<br><span>PADMARA.</span></h1><p class="lede">New horizons. Familiar rivalries.</p><p>Beyond Verdantia’s familiar regions, a kingdom of lotus gardens, royal courtyards, and vibrant festivals is waiting.</p><div class="actions">${button(site.dlc, 'Wishlist on Steam', { external: true })}${button('#expansion', 'Explore the expansion', { secondary: true })}</div><p class="fine-print">Downloadable content · Requires MegaBlast Mayhem on Steam</p></div></section>
-  <div class="container stats-strip"><div><strong>1</strong><span>NEW REGION</span></div><div><strong>4</strong><span>NEW FIGHTERS</span></div><div><strong>5</strong><span>HANDCRAFTED ARENAS</span></div><div><strong>1</strong><span>NEW REGION TOUR</span></div></div>
-  <section class="section container expansion-intro" id="expansion"><div><p class="eyebrow">The festival goes further</p><h2>A NEW CHAPTER.<br><span>ROOM FOR MORE CHAOS.</span></h2><p class="lede">The first major expansion for Eucalyptus Edge: MegaBlast Mayhem.</p><p>Inspired by India’s architecture, gardens, waterways, and celebrations, Padmara brings a distinct new atmosphere to the world of Verdantia.</p><p>Travel through a new Region Tour, meet the Royal Messenger, and test your tactics across five handcrafted arenas.</p></div><figure class="expansion-poster">${image('padmara-poster', 'Official Padmara Expansion and Visual Upgrade artwork', { sizes: '(max-width: 760px) 80vw, 360px' })}<figcaption>Padmara Expansion + Visual Upgrade</figcaption></figure></section>
-  <section class="section section-tinted"><div class="container">${sectionHeading('Included in Padmara', 'MORE WORLD.<br>MORE WAYS TO PLAY.')}<div class="expansion-features"><article><span class="mode-number">01 / THE ARENAS</span><h3>Five places to make your mark</h3><p>Battle among lotus ponds, temple architecture, royal courtyards, flowing waterways, and festival scenery.</p></article><article><span class="mode-number">02 / THE FIGHTERS</span><h3>Four new rivals join the festival</h3><p>Meet Arjun, Kiran, Meera, and Rohan. Bring the new competitors into local battles across Padmara.</p></article><article><span class="mode-number">03 / THE JOURNEY</span><h3>A fresh Region Tour to conquer</h3><p>Earn medals, take on new encounters, and reach a new chapter finale with its own regional soundtrack.</p></article><article><span class="mode-number">04 / THE DETAILS</span><h3>Built for your next game night</h3><p>Local multiplayer, keyboard and controller support, five new Steam achievements, and Steam Cloud support.</p></article></div></div></section>
-  <section class="section container" id="gallery">${sectionHeading('A closer look', 'STEP INTO PADMARA.', 'Actual gameplay from Padmara’s new arenas. Select an image to take a closer look.')}<div class="gallery-grid">${galleryItem('padmara-gameplay', 'Four fighters battle in a palace-themed Padmara arena', 'Padmara · Royal arena gameplay')}${galleryItem('lotus-gardens', 'An overhead arena in Padmara, surrounded by lantern-lit festival scenery', 'Padmara · Lotus Gardens gameplay')}</div></section>
-  <section class="container expansion-purchase"><div><span class="status status-gold">${site.padmara.status} ${site.padmara.short}</span><h2>YOUR NEXT ADVENTURE<br><span>STARTS IN PADMARA.</span></h2><p>Add the expansion to your Steam wishlist and get ready for the next stop on the festival tour.</p>${button(site.dlc, 'Wishlist Padmara on Steam', { external: true })}</div><aside><p class="eyebrow">Before you arrive</p><h3>You’ll need the base game.</h3><p>Padmara is downloadable content for Eucalyptus Edge: MegaBlast Mayhem. The base game is available now on Steam for Windows PC.</p><a class="text-link" href="megablast-mayhem.html">Explore MegaBlast Mayhem ${icon('arrow')}</a></aside></section>`,
+  <section class="region-hero" data-accent="padmara" aria-labelledby="padmara-title">
+    <div class="region-hero-art">${image('padmara-world', 'The lantern-lit palaces and lotus gardens of Padmara', { priority: true, sizes: '100vw' })}</div>
+    <div class="container region-hero-content">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="megablast-mayhem.html">MegaBlast Mayhem</a><span aria-hidden="true">/</span><a href="megablast-mayhem.html#expansions">Expansions</a></nav>
+      ${status('available', 'Available now')}
+      <p class="eyebrow">India-inspired expansion</p>
+      <h1 id="padmara-title" class="display">Welcome to <span>Padmara.</span></h1>
+      <p class="lede">New horizons. Familiar rivalries. A kingdom of lotus gardens, royal courtyards and festival streets is waiting beyond Verdantia.</p>
+      <div class="actions">${steamButton(padmara.store, 'Buy Padmara on Steam')}${button('#included', 'What’s included', { secondary: true })}</div>
+      <p class="fine-print">Downloadable content. Requires MegaBlast Mayhem on Steam. Released <time datetime="${padmara.released.iso}">${padmara.released.label}</time>.</p>
+    </div>
+  </section>
+
+  <div class="container stat-band" role="list"><div role="listitem"><strong>1</strong><span>New region</span></div><div role="listitem"><strong>4</strong><span>New fighters</span></div><div role="listitem"><strong>5</strong><span>New arenas</span></div><div role="listitem"><strong>1</strong><span>New Region Tour</span></div><div role="listitem"><strong>5</strong><span>New achievements</span></div></div>
+
+  <section class="section" id="included" aria-labelledby="included-title" data-accent="padmara">
+    <div class="container region-intro">
+      <div class="reveal"><p class="eyebrow">The first expansion</p><h2 id="included-title">A new chapter, with room for more chaos.</h2><p class="lede">Inspired by India’s architecture, gardens, waterways and celebrations, Padmara brings a whole new atmosphere to MegaBlast Mayhem.</p><p>Travel through a new Region Tour, meet the Royal Messenger and test your tactics across five handcrafted arenas, each with its own music.</p></div>
+      <figure class="poster-frame reveal">${image('padmara-poster', 'Official Padmara Expansion and Visual Upgrade artwork', { sizes: '(max-width: 760px) 80vw, 380px' })}<figcaption>Promotional artwork</figcaption></figure>
+    </div>
+    <div class="container"><ul class="feature-grid feature-grid-4">
+      <li class="reveal">${icon('grid')}<h3>Five new arenas</h3><p>Lotus ponds, temple architecture, royal courtyards, waterways and festival scenery.</p></li>
+      <li class="reveal">${icon('users')}<h3>Four new fighters</h3><p>Arjun, Kiran, Meera and Rohan join the roster.</p></li>
+      <li class="reveal">${icon('map')}<h3>A new Region Tour</h3><p>Earn medals and reach a new chapter finale with its own regional soundtrack.</p></li>
+      <li class="reveal">${icon('trophy')}<h3>Built for game night</h3><p>Local multiplayer, controller support, five new achievements and Steam Cloud.</p></li>
+    </ul></div>
+  </section>
+
+  <section class="section section-tinted" id="gallery" aria-labelledby="gallery-title">
+    <div class="container">${sectionHeading('Screenshots', 'Step into Padmara.', 'Captured in game. Select an image to see it larger.', 'gallery-title')}<div class="gallery-grid">${galleryItem('padmara-gameplay', 'Four fighters battle in a palace-themed Padmara arena', 'Padmara · Royal arena')}${galleryItem('lotus-gardens', 'An arena in Padmara surrounded by lantern-lit festival scenery', 'Padmara · Lotus Gardens')}</div></div>
+  </section>
+
+  <section class="section" aria-labelledby="buy-title">
+    <div class="container purchase-panel reveal" data-accent="padmara">
+      <div>${status('available', 'Available now')}<h2 id="buy-title">Your next adventure starts in Padmara.</h2><p>Add the expansion to your MegaBlast Mayhem library on Steam, or get both together in the MegaBlast Mayhem: Explosive Visual Bundle.</p><div class="actions">${steamButton(padmara.store, 'Buy Padmara on Steam')}${button('megablast-mayhem.html#bundles', 'See what’s in the bundle', { secondary: true })}</div></div>
+      <aside><p class="eyebrow">Before you arrive</p><h3>You’ll need the base game.</h3><p>Padmara is downloadable content for Eucalyptus Edge: MegaBlast Mayhem, available now on Steam for Windows PC.</p><a class="text-link" href="megablast-mayhem.html">Explore MegaBlast Mayhem ${icon('arrow')}</a></aside>
+    </div>
+  </section>`,
 };

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { bundles, publicBundles } from '../src/config.mjs';
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const walk = (folder) => readdirSync(folder, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(join(folder, entry.name)) : [join(folder, entry.name)]);
 assert(existsSync(root), 'Run npm run build first');
@@ -16,6 +17,16 @@ for (const file of files) {
 }
 const pages = files.filter((file) => file.endsWith('.html'));
 const contents = new Map(pages.map((file) => [file, readFileSync(file, 'utf8')]));
+// Product claims the site must never make (see the overhaul brief).
+const forbidden = [
+  [/Complete Collection|Definitive Edition|Final Edition/i, 'forbidden bundle naming'],
+  [/v?2\.0\.18/, 'unreleased version mentioned'],
+  [/Moanakai|Sukhara/i, 'paused expansion advertised'],
+  [/Steam Deck Verified|Deck Verified|Verified on Steam Deck|Playable on Steam Deck/i, 'unofficial Steam Deck badge'],
+  [/online multiplayer (?:is )?(?:available|supported)|play online with/i, 'online multiplayer claim'],
+  [/coming nov(?:ember)? 13/i, 'stale Padmara date'],
+  [/googletagmanager|google-analytics|gtag\(|facebook\.net|hotjar/i, 'tracking script'],
+];
 let commonHeader;
 let commonFooter;
 let checkedLinks = 0;
@@ -32,7 +43,14 @@ function verifyLocal(source, raw, base = '') {
 }
 for (const [file, html] of contents) {
   const name = file.replace(root, '');
-  assert(!/Trevor|Hicks/i.test(html), `${name}: personal name found`);
+  for (const [pattern, reason] of forbidden) assert(!pattern.test(html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')), `${name}: ${reason}`);
+  assert(/<html lang="en">/.test(html), `${name}: page language missing`);
+  assert(html.includes('og:image'), `${name}: social image missing`);
+  for (const link of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) assert(/rel="noopener noreferrer"/.test(link[0]), `${name}: external link without rel`);
+  for (const button of html.matchAll(/<button\b[^>]*>[\s\S]*?<\/button>/g)) assert(/aria-label="|<span[^>]*>[^<]+</.test(button[0]) || /data-menu-label/.test(button[0]), `${name}: button without a name`);
+  for (const script of html.matchAll(/<script\b[^>]*src="([^"]+)"/g)) assert(!/^https?:/.test(script[1]), `${name}: external script ${script[1]}`);
+  const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  if (jsonLd) JSON.parse(jsonLd);
   assert(!/<!--#include|\{\{[^}]+\}\}/.test(html), `${name}: unresolved template`);
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${name}: expected one H1`);
   assert(html.includes('name="viewport"'), `${name}: viewport missing`);
@@ -56,16 +74,99 @@ for (const [file, html] of contents) {
 for (const file of files.filter((file) => file.endsWith('.css'))) {
   for (const match of readFileSync(file, 'utf8').matchAll(/url\(['"]?([^)'"\s]+)['"]?\)/g)) verifyLocal(file, match[1]);
 }
-const home = readFileSync(join(root, 'index.html'), 'utf8');
-const game = readFileSync(join(root, 'megablast-mayhem.html'), 'utf8');
-const padmara = readFileSync(join(root, 'padmara.html'), 'utf8');
-assert(home.includes('Coming Nov 13, 2026'), 'Home DLC release date missing');
-assert(home.includes('Oct 30, 2026'), 'Home release date missing');
-assert(game.includes('datetime="2026-10-30"'), 'Game release date incorrect');
-assert(padmara.includes('datetime="2026-11-13"'), 'DLC release date incorrect');
+const read = (file) => readFileSync(join(root, file), 'utf8');
+const home = read('index.html');
+const game = read('megablast-mayhem.html');
+const padmara = read('padmara.html');
+const nav = home.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0];
+assert.equal([...nav.matchAll(/<li>/g)].length, 2, 'Primary navigation must have exactly Home and MegaBlast Mayhem');
+assert(nav.includes('store.steampowered.com/app/4999100'), 'Steam purchase button missing from navigation');
+assert(home.includes('Extraordinary Worlds.') && home.includes('Unforgettable Adventures.'), 'Homepage hero headline missing');
+assert(game.includes('Cute fighters. Serious skills. Endless mayhem.'), 'Game tagline missing');
+assert(game.includes('datetime="2026-10"') && !/October 30|Oct 30|2026-10-30/.test(game), 'Game release date should read October 2026');
+for (const appId of ['4999100', '5016620', '5035440', '5035450', '5035460']) assert(game.includes(`/app/${appId}/`), `Steam app ${appId} link missing`);
+assert(game.includes('/bundle/84588/'), 'Explosive Visual Bundle link missing');
+// Only bundles the studio has made public may be linked or named.
+const shownBundles = new Set(publicBundles.map((bundle) => String(bundle.id)));
+for (const [file, html] of contents) {
+  for (const match of html.matchAll(/store\.steampowered\.com\/bundle\/(\d+)/g)) assert(shownBundles.has(match[1]), `${file.replace(root, '')}: links bundle ${match[1]}, which isn't public`);
+  for (const bundle of bundles.filter((item) => item.hidden)) assert(!html.includes(bundle.name), `${file.replace(root, '')}: a hidden bundle appears on the page`);
+}
+assert(/<time datetime="2026-12-17T10:00:00-08:00">/.test(home) && /<time datetime="2027-01-04">/.test(home), 'Winter Celebration dates missing on the homepage');
+// Nothing unfinished goes live: no title panels standing in for missing artwork, on any page.
+for (const [file, html] of contents) assert(!/data-art-slot|class="art-slot/.test(html), `${file.replace(root, '')}: placeholder artwork panel on a published page`);
+// The bundle's official product name, in text, labels and purchase buttons.
+for (const [file, html] of contents) assert(!/(?<!MegaBlast Mayhem: )Explosive Visual Bundle/.test(html), `${file.replace(root, '')}: use the full name "MegaBlast Mayhem: Explosive Visual Bundle"`);
+assert(home.includes('Buy MegaBlast Mayhem: Explosive Visual Bundle on Steam') && game.includes('Buy MegaBlast Mayhem: Explosive Visual Bundle on Steam'), 'Bundle purchase button must name the full bundle');
+// Prices and discounts change on Steam, so none are hardcoded.
+for (const [file, html] of contents) assert(!/[$€£]\s?\d|\d+\s?% off|-\d{1,2}%/i.test(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '')), `${file.replace(root, '')}: a price or discount is hardcoded`);
+assert(!files.some((file) => /winter-sale-social/.test(file)), 'Priced Winter Sale social images must stay off the site');
+// FaeFera is no longer part of the public site (Dec 11, 2026).
+assert(!files.some((file) => /fae-?fera/i.test(file)), 'A FaeFera file is still published');
+for (const page of pages) assert(!/fae\s*-?fera/i.test(readFileSync(page, 'utf8')), `${page} still mentions FaeFera`);
+// Older artwork that isn't part of the approved Steam capsule set (replaced Dec 11, 2026) must not come back.
+const retiredArt = /(megablast-key-art|bamboo-harbor|crystal-caverns|eucalyptus-summit|frostpine-ridge|sunbaked-outback)\b/;
+assert(!files.some((file) => retiredArt.test(file)), 'Retired artwork file is still published');
+for (const page of pages) assert(!retiredArt.test(readFileSync(page, "utf8")), `${page} still uses retired artwork`);
+// After January 4, 2027 the Winter Celebration switches back in the visitor's browser.
+assert(/data-season-end="2027-01-05T00:00:00-08:00"/.test(home) && /data-season="standard"[^>]*hidden/.test(home), 'Homepage needs the standard Verdantia Remastered panel for after the Winter Celebration');
+assert(/data-season-end="2027-01-05T00:00:00-08:00"/.test(game) && !game.includes('data-season="standard"'), 'Game page Winter Celebration needs its end date (its own Verdantia section is the standard view)');
+assert(readFileSync(join(root, 'assets/js/site.js'), 'utf8').includes('[data-season-end]'), 'Seasonal switch script missing');
+const announcement = 'store.steampowered.com/news/app/4999100/view/729183157176239238';
+for (const [page, label] of [[home, 'homepage'], [game, 'game page'], [read('news.html'), 'news page']]) assert(page.includes(announcement), `Winter Celebration announcement link missing on the ${label}`);
+assert(/<span>Read the announcement<\/span>/.test(home), 'Read the announcement button missing from the seasonal section');
+// Expansion captures stay in their own expansion sections, and Akatsura is labeled as in development.
+const band = (id) => game.slice(game.indexOf(`id="${id}"`), game.indexOf('</article>', game.indexOf(`id="${id}"`)));
+assert(band('padmara').includes('padmara-gameplay') && band('padmara').includes('lotus-gardens'), 'Padmara captures belong in the Padmara section');
+assert(!band('akatsura').includes('akatsura-gameplay') || band('akatsura').includes('in development'), 'Akatsura capture must be labeled in development');
+const screens = game.indexOf('id="screens-title"') < 0 ? '' : game.slice(game.indexOf('id="screens-title"'), game.indexOf('</section>', game.indexOf('id="screens-title"')));
+assert(!/padmara|lotus-gardens|akatsura/i.test(screens), 'The base-game gallery shows only Verdantia captures');
+assert(game.includes('Online multiplayer is not included'), 'Online multiplayer disclaimer missing');
+assert(game.includes('Unknown') && game.includes('steamcommunity.com/games/4999100/announcements/detail/706665070811152533'), 'Steam Deck section incomplete');
+assert(!/akatsura[\s\S]{0,400}datetime="20/i.test(game.slice(game.indexOf('id="akatsura"'), game.indexOf('id="akatsura"') + 1600)), 'Akatsura must not show a release date');
+assert(padmara.includes('datetime="2026-11-10"'), 'Padmara release date incorrect');
 assert(padmara.includes('Requires MegaBlast Mayhem on Steam'), 'DLC base-game requirement missing');
 assert(readFileSync(join(root, 'assets/css/site.css'), 'utf8').includes('prefers-reduced-motion'), 'Reduced motion support missing');
 const bytes = files.reduce((total, file) => total + statSync(file).size, 0);
-console.log(`PASS: ${pages.length} pages share one header/footer; ${checkedLinks} local links/assets checked; metadata, release dates, DLC requirement, and name exclusion verified.`);
+console.log(`PASS: ${pages.length} pages share one header/footer; ${checkedLinks} local links/assets checked; metadata, product facts, store links and forbidden claims verified.`);
 console.log(`PASS: All ${files.length} published files also match the repository-root copy, including index.html and .nojekyll.`);
 console.log(`Deployment: ${(bytes / 1024 / 1024).toFixed(2)} MB. No production dependencies.`);
+
+// Seasonal switch: run the real site.js against the built pages' dates with the clock set to key moments.
+// A tiny stand-in for the page covers only what the seasonal code reads, so no browser or package is needed.
+{
+  const { runInNewContext } = await import('node:vm');
+  const script = readFileSync(join(root, 'assets/js/site.js'), 'utf8');
+  const html = readFileSync(join(root, 'index.html'), 'utf8');
+  const newsHtml = readFileSync(join(root, 'news.html'), 'utf8');
+  const attr = (source, name) => (source.match(new RegExp(`${name}="([^"]*)"`)) || [])[1];
+  const season = { start: attr(html, 'data-season-start'), end: attr(html, 'data-season-end'), soon: attr(html, 'data-label-soon'), live: attr(html, 'data-label-live') };
+  const news = { start: attr(newsHtml, 'data-news-start'), end: attr(newsHtml, 'data-news-end') };
+  assert.equal(season.start, '2026-12-17T10:00:00-08:00', 'Winter Celebration must start Dec 17, 2026 at 10 AM Pacific');
+  assert.equal(season.end, '2027-01-05T00:00:00-08:00', 'Winter Celebration must end after Jan 4, 2027, Pacific');
+  assert.deepEqual(news, { start: season.start, end: season.end }, 'Winter news card dates must match the seasonal section');
+  for (const file of pages) {
+    const text = contents.get(file).replace(/data-label-live="[^"]*"/g, '');
+    assert(!/On now/.test(text), `${file}: the seasonal promotion reads as active before the page's script runs`);
+  }
+  const stub = () => new Proxy(function () {}, { get: (_, key) => (key === Symbol.toPrimitive ? () => '' : key === 'length' ? 0 : stub()), apply: () => stub(), construct: () => stub(), set: () => true, has: () => true });
+  const simulate = (iso) => {
+    const state = { eventHidden: false, standardHidden: true, eyebrow: 'Seasonal event', tag: 'Upcoming', archived: false };
+    const panel = (key) => ({ get hidden() { return state[key]; }, set hidden(value) { state[key] = value; } });
+    const wrap = { dataset: { seasonStart: season.start, seasonEnd: season.end }, querySelector: (selector) => selector.includes('"event"') ? panel('eventHidden') : selector.includes('"standard"') ? panel('standardHidden') : { dataset: { labelSoon: season.soon, labelLive: season.live }, set textContent(value) { state.eyebrow = value; } } };
+    const card = { dataset: { newsStart: news.start, newsEnd: news.end }, querySelector: () => ({ set textContent(value) { state.tag = value; }, remove() { state.tag = null; } }), closest: () => ({ querySelector: () => null, closest: () => ({ hidden: false }) }) };
+    const document = new Proxy(stub(), { get: (target, key) => key === 'querySelectorAll' ? (selector) => selector === '[data-season-end]' ? [wrap] : selector === '[data-news-end]' ? [card] : [] : key === 'querySelector' ? (selector) => selector === '[data-news-archive]' ? { prepend: () => { state.archived = true; } } : stub() : target[key] });
+    const window = stub();
+    runInNewContext(script, { document, window, Date: { now: () => Date.parse(iso), parse: Date.parse }, console });
+    return state;
+  };
+  const expectations = [
+    ['2026-12-12T12:00:00-07:00', { eventHidden: false, standardHidden: true, eyebrow: season.soon, tag: 'Upcoming', archived: false }],
+    ['2026-12-17T09:59:59-08:00', { eventHidden: false, standardHidden: true, eyebrow: season.soon, tag: 'Upcoming', archived: false }],
+    ['2026-12-17T10:00:00-08:00', { eventHidden: false, standardHidden: true, eyebrow: season.live, tag: 'On now', archived: false }],
+    ['2027-01-04T23:59:59-08:00', { eventHidden: false, standardHidden: true, eyebrow: season.live, tag: 'On now', archived: false }],
+    ['2027-01-05T00:00:00-08:00', { eventHidden: true, standardHidden: false, eyebrow: 'Seasonal event', tag: null, archived: true }],
+  ];
+  for (const [iso, expected] of expectations) assert.deepEqual(simulate(iso), expected, `Seasonal switch wrong at ${iso}`);
+  console.log(`PASS: Winter Celebration switch checked at ${expectations.length} moments (before, at the 10 AM PT start, through Jan 4, and after).`);
+}

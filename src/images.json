@@ -1,27 +1,28 @@
 {
-  "bamboo-harbor": {
-    "width": 1200,
-    "height": 675
+  "akatsura-capsule": {
+    "width": 1232,
+    "height": 706
   },
-  "crystal-caverns": {
-    "width": 783,
-    "height": 153
+  "akatsura-gameplay": {
+    "width": 1600,
+    "height": 900
   },
-  "eucalyptus-summit": {
-    "width": 1200,
-    "height": 848
+  "bundle-explosive-visual": {
+    "width": 1232,
+    "height": 706
   },
-  "frostpine-ridge": {
-    "width": 1200,
-    "height": 850
+  "library-hero": {
+    "width": 1920,
+    "height": 620
   },
   "lotus-gardens": {
     "width": 1600,
     "height": 900
   },
-  "megablast-key-art": {
-    "width": 1232,
-    "height": 706
+  "megablast-logo": {
+    "width": 900,
+    "height": 495,
+    "small": false
   },
   "padmara-gameplay": {
     "width": 1600,
@@ -32,19 +33,51 @@
     "height": 706
   },
   "padmara-poster": {
-    "width": 650,
-    "height": 779
+    "width": 748,
+    "height": 896
   },
   "padmara-world": {
     "width": 1920,
     "height": 620
   },
+  "steam-deck-cover": {
+    "width": 800,
+    "height": 450
+  },
+  "steam-deck-update": {
+    "width": 1600,
+    "height": 518
+  },
   "studio-emblem": {
     "width": 160,
     "height": 160
   },
-  "sunbaked-outback": {
-    "width": 1200,
-    "height": 675
+  "sylvaria-capsule": {
+    "width": 1232,
+    "height": 706
+  },
+  "sylvaria-world": {
+    "width": 1438,
+    "height": 810
+  },
+  "verdantia-arena": {
+    "width": 1438,
+    "height": 810
+  },
+  "verdantia-remastered-capsule": {
+    "width": 1232,
+    "height": 706
+  },
+  "winter-background": {
+    "width": 1920,
+    "height": 1152
+  },
+  "winter-celebration-2026": {
+    "width": 800,
+    "height": 450
+  },
+  "winter-celebration-banner": {
+    "width": 1920,
+    "height": 622
   }
 }
