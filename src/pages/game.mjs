@@ -69,7 +69,7 @@ export default {
         <h1 id="game-title" class="display"><span class="visually-hidden">Eucalyptus Edge: </span>MegaBlast Mayhem</h1>
         <p class="tagline">Cute fighters. Serious skills. Endless mayhem.</p>
         <p class="hero-status">${status('available', 'Available now on Steam')}<span>Windows PC · Released <time datetime="${site.release.iso}">${site.release.label}</time></span></p>
-        <div class="actions">${steamButton(site.steam, 'Buy on Steam')}${button(site.demo, 'Play the free demo', { external: true, secondary: true })}${button('#trailer', 'Watch trailer', { play: true, ghost: true })}</div>
+        <div class="actions">${steamButton(site.steam, 'Buy on Steam')}${site.demo ? button(site.demo, 'Play the free demo', { external: true, secondary: true }) : ''}${button('#trailer', 'Watch trailer', { play: true, ghost: true })}</div>
       </div>
     </div>
   </section>
@@ -164,7 +164,7 @@ export default {
     <div class="container final-cta-inner reveal">
       <p class="eyebrow">Available now</p>
       <h2 id="cta-title">Grab a controller. Start the mayhem.</h2>
-      <div class="actions">${steamButton(site.steam, 'Buy on Steam')}${button(site.demo, 'Play the free demo', { external: true, secondary: true })}</div>
+      <div class="actions">${steamButton(site.steam, 'Buy on Steam')}${site.demo ? button(site.demo, 'Play the free demo', { external: true, secondary: true }) : ''}</div>
     </div>
   </section>`,
 };

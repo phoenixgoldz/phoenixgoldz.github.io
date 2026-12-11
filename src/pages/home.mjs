@@ -43,7 +43,7 @@ export default {
         <p class="tagline">Cute fighters. Serious skills. Endless mayhem.</p>
         <p>Pass a controller to up to three friends, pick your fighters and blast your way through handcrafted arenas across Verdantia. Every round is quick to learn, hard to master and loud in the best way.</p>
         <ul class="pill-list"><li>${icon('users')}Up to 4 local players</li><li>${icon('robot')}Solo against AI bots</li><li>${icon('map')}Region Tour</li><li>${icon('controller')}Full controller support</li></ul>
-        <div class="actions">${steamButton(site.steam, 'Buy on Steam')}${button(site.demo, 'Play the free demo', { external: true, secondary: true })}</div>
+        <div class="actions">${steamButton(site.steam, 'Buy on Steam')}${site.demo ? button(site.demo, 'Play the free demo', { external: true, secondary: true }) : ''}</div>
         <a class="text-link" href="megablast-mayhem.html">Discover the game ${icon('arrow')}</a>
       </div>
     </div>
@@ -84,7 +84,7 @@ export default {
       <div class="community-links">
         <a href="${site.community}" target="_blank" rel="noopener noreferrer">${icon('users')}<span><strong>Steam community</strong>Discussions and feedback</span>${icon('external')}</a>
         <a href="${site.news}" target="_blank" rel="noopener noreferrer">${icon('star')}<span><strong>Steam news</strong>Announcements and patch notes</span>${icon('external')}</a>
-        <a href="${site.demo}" target="_blank" rel="noopener noreferrer">${icon('controller')}<span><strong>Free demo</strong>Try it before you buy</span>${icon('external')}</a>
+        ${site.demo ? `<a href="${site.demo}" target="_blank" rel="noopener noreferrer">${icon('controller')}<span><strong>Free demo</strong>Try it before you buy</span>${icon('external')}</a>` : ''}
       </div>
     </div>
   </section>`,

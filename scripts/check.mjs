@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bundles, publicBundles } from '../src/config.mjs';
+import { bundles, publicBundles, site } from '../src/config.mjs';
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const walk = (folder) => readdirSync(folder, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(join(folder, entry.name)) : [join(folder, entry.name)]);
 assert(existsSync(root), 'Run npm run build first');
@@ -84,7 +84,10 @@ assert(nav.includes('store.steampowered.com/app/4999100'), 'Steam purchase butto
 assert(home.includes('Extraordinary Worlds.') && home.includes('Unforgettable Adventures.'), 'Homepage hero headline missing');
 assert(game.includes('Cute fighters. Serious skills. Endless mayhem.'), 'Game tagline missing');
 assert(game.includes('datetime="2026-10"') && !/October 30|Oct 30|2026-10-30/.test(game), 'Game release date should read October 2026');
-for (const appId of ['4999100', '5016620', '5035440', '5035450', '5035460']) assert(game.includes(`/app/${appId}/`), `Steam app ${appId} link missing`);
+for (const appId of ['4999100', '5035440', '5035450', '5035460']) assert(game.includes(`/app/${appId}/`), `Steam app ${appId} link missing`);
+// The free demo shows only while config.mjs gives its link; while hidden, no page may mention it.
+if (site.demo) assert(game.includes(site.demo), 'Free demo link missing');
+else for (const [page, html] of contents) assert(!/5016620|free demo/i.test(html), `Hidden free demo still appears in ${page}`);
 assert(game.includes('/bundle/84588/'), 'Explosive Visual Bundle link missing');
 // Only bundles the studio has made public may be linked or named.
 const shownBundles = new Set(publicBundles.map((bundle) => String(bundle.id)));
