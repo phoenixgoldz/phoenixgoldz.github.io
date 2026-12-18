@@ -4,9 +4,9 @@ export const site = {
   name: 'PhoenixGold Game Studios',
   url: 'https://phoenixgoldz.github.io',
   steam: 'https://store.steampowered.com/app/4999100/',
-  // Free demo (Steam app 5016620) is hidden until its store page is public (studio request, Dec 11 2026).
-  // Set this back to 'https://store.steampowered.com/app/5016620/' to show every demo button again.
-  demo: null,
+  // Free demo (Steam app 5016620). Steam opens the game's store page, where the demo's Download button sits.
+  // Set this to null to hide every demo button again.
+  demo: 'https://store.steampowered.com/app/5016620/',
   community: 'https://steamcommunity.com/app/4999100/discussions/',
   news: 'https://store.steampowered.com/news/app/4999100/',
   // The Steam Deck announcement (steamcommunity.com/games/4999100/announcements/detail/706665070811152533) now

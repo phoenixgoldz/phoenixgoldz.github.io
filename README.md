@@ -66,7 +66,7 @@ All product facts live in `src/config.mjs`. Change a status there and every card
 
 To publish news, add an object at the top of `src/news.mjs`. Use `status: 'scheduled'` for dated plans (shown as Upcoming) and `published` for things that have happened. Link each item to its official Steam page or announcement.
 
-Steam app IDs: base game `4999100`, demo `5016620` (hidden from the site until its store page is public), Padmara `5035440`, Sylvaria `5035450`, Akatsura `5035460`. Bundles: MegaBlast Mayhem: Explosive Visual Bundle `84588`. Bundles marked `hidden: true` in `config.mjs` stay off every page.
+Steam app IDs: base game `4999100`, demo `5016620` (set `site.demo` to `null` in `config.mjs` to hide it), Padmara `5035440`, Sylvaria `5035450`, Akatsura `5035460`. Bundles: MegaBlast Mayhem: Explosive Visual Bundle `84588`. Bundles marked `hidden: true` in `config.mjs` stay off every page.
 
 ## Adding official artwork
 
