@@ -12,10 +12,11 @@ export const news = [
     link: winter.announcement, linkLabel: 'Read the announcement',
   },
   {
-    id: 'sylvaria-upcoming', date: '2026-12-17', dateLabel: 'Targeting Dec 17, 2026', status: 'scheduled', category: 'Expansion',
-    title: 'Sylvaria is coming soon', art: 'sylvaria-capsule',
-    summary: 'The Celtic-inspired Sylvaria expansion is targeting December 17, 2026. Wishlist it on Steam to hear the moment it arrives.',
-    link: 'https://store.steampowered.com/app/5035450/', linkLabel: 'Wishlist Sylvaria',
+    // Released December 17, 2026 (studio, Dec 18).
+    id: 'sylvaria-released', date: '2026-12-17', dateLabel: 'Dec 17, 2026', status: 'published', category: 'Expansion',
+    title: 'Sylvaria is out now', art: 'sylvaria-capsule',
+    summary: 'The Celtic-inspired Sylvaria expansion is available now on Steam.',
+    link: 'https://store.steampowered.com/app/5035450/', linkLabel: 'Get Sylvaria on Steam',
   },
   {
     id: 'v2-0-17', date: '2026-12-10', dateLabel: 'Dec 10, 2026', status: 'published', category: 'Update',

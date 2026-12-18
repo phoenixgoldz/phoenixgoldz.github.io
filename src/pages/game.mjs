@@ -35,23 +35,23 @@ const expansionShots = {
     ['lotus-gardens', 'A match in the Lotus Gardens arena', 'Lotus Gardens arena · Padmara expansion'],
   ],
   akatsura: [
-    ['akatsura-gameplay', 'An Akatsura arena, captured in game', 'Akatsura arena · Akatsura expansion, in development', 'In development'],
+    ['akatsura-gameplay', 'An Akatsura arena, captured in game', 'Akatsura arena · Akatsura expansion, coming soon', 'Coming soon'],
   ],
 };
 
 const expansionBand = (item, site) => {
   const actions = item.status === 'available'
-    ? `${item.store ? steamButton(item.store, `Buy ${item.name} on Steam`) : steamButton(site.steam, 'Buy MegaBlast Mayhem')}${item.id === 'padmara' ? button('padmara.html', 'Explore Padmara', { secondary: true }) : button('#verdantia', 'What’s new in Verdantia', { secondary: true })}`
+    ? `${item.store ? steamButton(item.store, `Buy ${item.name} on Steam`) : steamButton(site.steam, 'Buy MegaBlast Mayhem')}${item.id === 'padmara' ? button('padmara.html', 'Explore Padmara', { secondary: true }) : item.id === 'verdantia' ? button('#verdantia', 'What’s new in Verdantia', { secondary: true }) : ''}`
     : steamButton(item.store, `Wishlist ${item.name} on Steam`, { secondary: item.status !== 'coming' });
-  const when = item.status === 'coming' ? `Targeting <time datetime="${item.target.iso}">${item.target.label}</time>` : item.status === 'development' ? 'Release date to be announced' : item.released ? `Released <time datetime="${item.released.iso}">${item.released.label}</time>` : 'Included with the base game';
+  const when = item.status === 'coming' ? (item.target ? `Targeting <time datetime="${item.target.iso}">${item.target.label}</time>` : '') : item.status === 'development' ? 'Release date to be announced' : item.released ? `Released <time datetime="${item.released.iso}">${item.released.label}</time>` : 'Included with the base game';
   const shots = (expansionShots[item.id] || []).filter(([name]) => hasImage(name));
   const copy = {
     verdantia: 'The original adventure across Australia-inspired landscapes, from misty Eucalyptus Summit to the Sunbaked Outback. Verdantia Remastered refreshes its music, menus and performance for every player.',
     padmara: 'An India-inspired region of palaces, lotus gardens, waterways and festival streets. Four new fighters, five new arenas, new music and a new Region Tour.',
-    sylvaria: 'A Celtic-inspired region of ancient forests, carved runes and glowing Waystones. Wishlist it on Steam to know the moment it arrives.',
-    akatsura: 'A Japanese-inspired region of festival nights, lantern-lit streets and playful yōkai. It’s still in development, and we’ll share more when it’s ready.',
+    sylvaria: 'A Celtic-inspired region of ancient forests, carved runes and glowing Waystones, available now on Steam.',
+    akatsura: 'A Japanese-inspired region of festival nights, lantern-lit streets and playful yōkai. It’s coming soon, and we’ll share more when it’s ready.',
   }[item.id];
-  return `<article class="expansion-band reveal" id="${item.id === 'verdantia' ? 'expansion-verdantia' : item.id}" data-accent="${item.accent}"><div class="expansion-band-art">${art(item.art, item.artAlt, { fallbackImage: item.fallbackArt, title: item.name, kicker: item.inspiration, accent: item.accent, sizes: '(max-width: 1000px) 100vw, 55vw' })}</div><div class="expansion-band-copy">${status(item.status, item.label)}<p class="expansion-kicker">${item.inspiration} · ${item.edition}</p><h3>${item.name}</h3><p>${copy}</p><p class="expansion-when">${when}</p><div class="actions">${actions}</div>${item.id !== 'verdantia' ? '<p class="fine-print">Downloadable content. Requires MegaBlast Mayhem on Steam.</p>' : ''}</div>${shots.length ? `<div class="expansion-band-shots">${shots.map(([name, alt, caption, kind]) => galleryItem(name, alt, caption, kind)).join('')}</div>` : ''}</article>`;
+  return `<article class="expansion-band reveal" id="${item.id === 'verdantia' ? 'expansion-verdantia' : item.id}" data-accent="${item.accent}"><div class="expansion-band-art">${art(item.art, item.artAlt, { fallbackImage: item.fallbackArt, title: item.name, kicker: item.inspiration, accent: item.accent, sizes: '(max-width: 1000px) 100vw, 55vw' })}</div><div class="expansion-band-copy">${status(item.status, item.label)}<p class="expansion-kicker">${item.inspiration} · ${item.edition}</p><h3>${item.name}</h3><p>${copy}</p>${when ? `<p class="expansion-when">${when}</p>` : ''}<div class="actions">${actions}</div>${item.id !== 'verdantia' ? '<p class="fine-print">Downloadable content. Requires MegaBlast Mayhem on Steam.</p>' : ''}</div>${shots.length ? `<div class="expansion-band-shots">${shots.map(([name, alt, caption, kind]) => galleryItem(name, alt, caption, kind)).join('')}</div>` : ''}</article>`;
 };
 
 export default {

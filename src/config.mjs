@@ -28,7 +28,8 @@ export const site = {
   fullTitle: 'Eucalyptus Edge: MegaBlast Mayhem',
 };
 
-// Status values: 'available' | 'coming' | 'development'
+// Status values: 'available' | 'coming' | 'development'. A 'coming' expansion shows its target date only if it has one
+// (Akatsura has none: the studio shows it as Coming soon with no date, Dec 18 2026).
 export const expansions = [
   {
     id: 'verdantia', name: 'Verdantia', edition: 'Verdantia Remastered', status: 'available', label: 'Available now',
@@ -44,14 +45,15 @@ export const expansions = [
     href: 'padmara.html', action: 'Explore Padmara',
   },
   {
-    id: 'sylvaria', name: 'Sylvaria', edition: 'Sylvaria Expansion', status: 'coming', label: 'Coming soon',
+    id: 'sylvaria', name: 'Sylvaria', edition: 'Sylvaria Expansion', status: 'available', label: 'Available now',
     inspiration: 'Celtic-inspired', accent: 'sylvaria', art: 'sylvaria-capsule', artAlt: 'Sylvaria expansion key art',
     summary: 'Ancient forests, carved runes and glowing Waystones. A new region of Verdantia to battle through.',
-    appId: 5035450, store: 'https://store.steampowered.com/app/5035450/', target: { iso: '2026-12-17', label: 'December 17, 2026', short: 'Dec 17, 2026' },
-    action: 'Wishlist on Steam',
+    // Released on Steam December 17, 2026 (studio, Dec 18; Steam's store page shows it released).
+    appId: 5035450, store: 'https://store.steampowered.com/app/5035450/', released: { iso: '2026-12-17', label: 'December 17, 2026', short: 'Dec 17, 2026' },
+    href: 'megablast-mayhem.html#sylvaria', action: 'Explore Sylvaria',
   },
   {
-    id: 'akatsura', name: 'Akatsura', edition: 'Akatsura Expansion', status: 'development', label: 'In development',
+    id: 'akatsura', name: 'Akatsura', edition: 'Akatsura Expansion', status: 'coming', label: 'Coming soon',
     inspiration: 'Japanese-inspired', accent: 'akatsura', art: 'akatsura-capsule', artAlt: 'Akatsura expansion key art',
     summary: 'Festival nights, lantern-lit streets and mischievous yōkai. More to share when it’s ready.',
     appId: 5035460, store: 'https://store.steampowered.com/app/5035460/', action: 'Wishlist on Steam',

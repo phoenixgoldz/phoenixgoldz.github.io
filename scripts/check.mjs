@@ -121,14 +121,19 @@ assert(readFileSync(join(root, 'assets/js/site.js'), 'utf8').includes('[data-sea
 const announcement = 'store.steampowered.com/news/app/4999100/view/729183157176239238';
 for (const [page, label] of [[home, 'homepage'], [game, 'game page'], [read('news.html'), 'news page']]) assert(page.includes(announcement), `Winter Celebration announcement link missing on the ${label}`);
 assert(/<span>Read the announcement<\/span>/.test(home), 'Read the announcement button missing from the seasonal section');
-// Expansion captures stay in their own expansion sections, and Akatsura is labeled as in development.
+// Expansion captures stay in their own expansion sections, and Akatsura is labeled as coming soon.
 const band = (id) => game.slice(game.indexOf(`id="${id}"`), game.indexOf('</article>', game.indexOf(`id="${id}"`)));
 assert(band('padmara').includes('padmara-gameplay') && band('padmara').includes('lotus-gardens'), 'Padmara captures belong in the Padmara section');
-assert(!band('akatsura').includes('akatsura-gameplay') || band('akatsura').includes('in development'), 'Akatsura capture must be labeled in development');
+assert(!band('akatsura').includes('akatsura-gameplay') || band('akatsura').includes('coming soon'), 'Akatsura capture must be labeled coming soon');
 const screens = game.indexOf('id="screens-title"') < 0 ? '' : game.slice(game.indexOf('id="screens-title"'), game.indexOf('</section>', game.indexOf('id="screens-title"')));
 assert(!/padmara|lotus-gardens|akatsura/i.test(screens), 'The base-game gallery shows only Verdantia captures');
 assert(game.includes('Online multiplayer is not included'), 'Online multiplayer disclaimer missing');
 assert(game.includes('Unknown') && (site.deckAnnouncement ? game.includes(site.deckAnnouncement) : !game.includes('706665070811152533')), 'Steam Deck section incomplete, or its hidden announcement link still shows');
+// Sylvaria released Dec 17, 2026; Akatsura shows Coming soon with no date (studio, Dec 18).
+assert(/<span class="status status-available">.*?Available now<\/span><p class="expansion-kicker">Celtic-inspired · Sylvaria Expansion/.test(band('sylvaria')) && band('sylvaria').includes('Buy Sylvaria on Steam') && band('sylvaria').includes('datetime="2026-12-17"'), 'Sylvaria must show Available now, its release date and a buy button');
+assert(band('akatsura').includes('Coming soon') && !/in development|to be announced/i.test(band('akatsura')), 'Akatsura must read Coming soon, not In development or to be announced');
+for (const [page, html] of contents) assert(!/Sylvaria[^<]{0,40}targeting|Wishlist Sylvaria|Sylvaria is coming soon/i.test(html), `${page} still shows Sylvaria as upcoming`);
+for (const [page, html] of contents) assert(!/Akatsura[\s\S]{0,200}(In development|to be announced)/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), `${page} still shows Akatsura as in development`);
 assert(!/akatsura[\s\S]{0,400}datetime="20/i.test(game.slice(game.indexOf('id="akatsura"'), game.indexOf('id="akatsura"') + 1600)), 'Akatsura must not show a release date');
 assert(padmara.includes('datetime="2026-11-10"'), 'Padmara release date incorrect');
 assert(padmara.includes('Requires MegaBlast Mayhem on Steam'), 'DLC base-game requirement missing');

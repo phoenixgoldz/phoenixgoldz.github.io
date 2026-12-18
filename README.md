@@ -60,7 +60,7 @@ The Winter Celebration panel switches back to the standard Verdantia Remastered 
 
 All product facts live in `src/config.mjs`. Change a status there and every card, badge, button and page follows:
 
-- `expansions`: `status` is `available`, `coming` or `development`. Coming expansions show a wishlist button and their target date; in-development expansions show no date.
+- `expansions`: `status` is `available`, `coming` or `development`. Coming expansions show a wishlist button and their target date if they have one; in-development expansions show no date. Sylvaria is `available` (released Dec 17, 2026); Akatsura is `coming` with no date.
 - `bundles`: a bundle gets a Steam button only when it has a `url` and `status: 'available'`.
 - `site.version`: the current public game version.
 

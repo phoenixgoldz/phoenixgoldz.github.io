@@ -10,7 +10,7 @@ export const expansionCard = (item) => {
   const actions = item.status === 'available'
     ? (item.store ? steamButton(item.store, 'Buy on Steam', { className: 'button-small' }) : '') + (item.href ? `<a class="text-link" href="${item.href}">${item.action} ${icon('arrow')}</a>` : '')
     : steamButton(item.store, item.action, { secondary: true, className: 'button-small' });
-  const when = item.status === 'coming' ? `<p class="expansion-when">Targeting <time datetime="${item.target.iso}">${item.target.label}</time></p>` : (item.included ? `<p class="expansion-when">${item.included}</p>` : (item.released ? `<p class="expansion-when">Released <time datetime="${item.released.iso}">${item.released.label}</time></p>` : '<p class="expansion-when">Release date to be announced</p>'));
+  const when = item.status === 'coming' ? (item.target ? `<p class="expansion-when">Targeting <time datetime="${item.target.iso}">${item.target.label}</time></p>` : '') : (item.included ? `<p class="expansion-when">${item.included}</p>` : (item.released ? `<p class="expansion-when">Released <time datetime="${item.released.iso}">${item.released.label}</time></p>` : '<p class="expansion-when">Release date to be announced</p>'));
   return `<article class="expansion-card reveal" data-accent="${item.accent}"><div class="expansion-card-art">${art(item.art, item.artAlt, { fallbackImage: item.fallbackArt, title: item.name, kicker: item.inspiration, accent: item.accent, sizes: '(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 25vw' })}</div><div class="expansion-card-body">${status(item.status, item.label)}<h3>${item.name}</h3><p class="expansion-kicker">${item.inspiration}</p><p>${item.summary}</p>${when}<div class="card-actions">${actions}</div></div></article>`;
 };
 export const expansionGrid = () => `<div class="expansion-grid">${expansions.map(expansionCard).join('')}</div>`;
@@ -44,7 +44,7 @@ export const seasonalSection = ({ headingId = 'winter-title', standard = true } 
     `<li data-accent="verdantia"><strong>MegaBlast Mayhem</strong><span>${verdantia.edition}, version ${site.version}</span></li>`,
     padmara.status === 'available' ? `<li data-accent="padmara"><strong>${padmara.edition}</strong><span>Available now on Steam</span></li>` : '',
     explosive ? `<li data-accent="bundle"><strong>${explosive.name}</strong><span>The game and Padmara in one purchase</span></li>` : '',
-    sylvaria.status === 'coming' ? `<li data-accent="sylvaria"><strong>${sylvaria.edition}</strong><span>Targeting ${sylvaria.target.label}, subject to final testing</span></li>` : '',
+    sylvaria.status === 'available' ? `<li data-accent="sylvaria"><strong>${sylvaria.edition}</strong><span>Available now on Steam</span></li>` : (sylvaria.target ? `<li data-accent="sylvaria"><strong>${sylvaria.edition}</strong><span>Targeting ${sylvaria.target.label}, subject to final testing</span></li>` : ''),
   ].join('');
   return `<div class="season-switch" data-season-start="${winter.start}" data-season-end="${winter.endsAt}">
   <section class="season" id="winter-celebration" data-season="event" aria-labelledby="${headingId}">
@@ -58,7 +58,7 @@ export const seasonalSection = ({ headingId = 'winter-title', standard = true } 
           <p class="season-dates"><time datetime="${winter.start}">December 17, 2026, 10 AM Pacific</time> to <time datetime="${winter.endsAt}">January 4, 2027, 10 AM Pacific</time></p>
           <p class="lede">Snow settles over the Verdantia arenas for the holidays, alongside the Steam Winter Sale.</p>
           <p>Steam shows current pricing and any discounts for your region.</p>
-          <div class="actions">${steamButton(site.steam, 'See MegaBlast Mayhem on Steam')}${winter.announcement ? button(winter.announcement, 'Read the announcement', { external: true, secondary: true }) : ''}${sylvaria.status === 'coming' && sylvaria.store ? button(sylvaria.store, `Wishlist ${sylvaria.name}`, { external: true, secondary: true }) : ''}</div>
+          <div class="actions">${steamButton(site.steam, 'See MegaBlast Mayhem on Steam')}${winter.announcement ? button(winter.announcement, 'Read the announcement', { external: true, secondary: true }) : ''}${sylvaria.store ? button(sylvaria.store, sylvaria.status === 'available' ? `Get ${sylvaria.name} on Steam` : `Wishlist ${sylvaria.name}`, { external: true, secondary: true }) : ''}</div>
         </div>
         <div class="season-featured reveal"><h3>Featured during the celebration</h3><ul>${featured}</ul></div>
       </div>

@@ -6,10 +6,12 @@ const external = ' target="_blank" rel="noopener noreferrer"';
 
 export const brand = () => `<a class="brand" href="index.html" aria-label="PhoenixGold Game Studios home"><img src="assets/images/studio-emblem.webp" alt="" width="40" height="40"><span class="brand-word">PHOENIX<span class="brand-gold">GOLD</span><small>GAME STUDIOS</small></span></a>`;
 
-// The announcement follows config.mjs. When Sylvaria ships, change its status there.
-const announcement = () => sylvaria.status === 'coming'
-  ? `<aside class="announcement" aria-label="Announcement"><a href="megablast-mayhem.html#sylvaria"><span class="announcement-label">Coming soon</span><span>Sylvaria expansion · targeting ${sylvaria.target.short}</span>${icon('arrow')}</a></aside>`
-  : '';
+// The announcement follows Sylvaria's status in config.mjs.
+const announcement = () => sylvaria.status === 'available'
+  ? `<aside class="announcement" aria-label="Announcement"><a href="megablast-mayhem.html#sylvaria"><span class="announcement-label">Out now</span><span>Sylvaria expansion · available now on Steam</span>${icon('arrow')}</a></aside>`
+  : sylvaria.status === 'coming' && sylvaria.target
+    ? `<aside class="announcement" aria-label="Announcement"><a href="megablast-mayhem.html#sylvaria"><span class="announcement-label">Coming soon</span><span>Sylvaria expansion · targeting ${sylvaria.target.short}</span>${icon('arrow')}</a></aside>`
+    : '';
 
 export const header = (active) => `<a class="skip-link" href="#main">Skip to content</a>${announcement()}<header class="site-header"><div class="container header-inner">${brand()}<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="menu-lines" aria-hidden="true"></span><span data-menu-label>Menu</span></button><nav class="site-nav" id="site-navigation" aria-label="Primary"><ul>${navigation.map(([key, href, label]) => `<li><a href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a></li>`).join('')}</ul><a class="nav-steam" href="${site.steam}"${external}>${icon('steam')}<span>Buy on Steam</span><span class="visually-hidden"> (opens Steam in a new tab)</span></a></nav></div></header>`;
 
