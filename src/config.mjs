@@ -1,4 +1,6 @@
 // Single source of truth for product facts, store links and release status.
+import steamNews from './data/steam-news.json' with { type: 'json' };
+import { currentVersion } from './steam-version.mjs';
 // Update a status here and every page, card and badge follows.
 export const site = {
   name: 'PhoenixGold Game Studios',
@@ -24,7 +26,9 @@ export const site = {
   },
   // The studio asked for the month only (Dec 11 2026), so no exact day appears on the site.
   release: { iso: '2026-10', label: 'October 2026', short: 'Oct 2026' },
-  version: '2.0.17',
+  // The current public version follows the newest Steam patch post that names a version (src/data/steam-news.json,
+  // refreshed by .github/workflows/steam-news.yml). The fallback is only used if no such post has been saved.
+  version: currentVersion(steamNews.posts, '2.0.20'),
   fullTitle: 'Eucalyptus Edge: MegaBlast Mayhem',
 };
 

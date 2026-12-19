@@ -3,6 +3,10 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bundles, publicBundles, site } from '../src/config.mjs';
+import steamData from '../src/data/steam-news.json' with { type: 'json' };
+import { currentVersion } from '../src/steam-version.mjs';
+import { steamPosts, latestPatch, allNews } from '../src/steam-news.mjs';
+import { bbcodeToHtml } from '../src/bbcode.mjs';
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const walk = (folder) => readdirSync(folder, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(join(folder, entry.name)) : [join(folder, entry.name)]);
 assert(existsSync(root), 'Run npm run build first');
@@ -17,16 +21,8 @@ for (const file of files) {
 }
 const pages = files.filter((file) => file.endsWith('.html'));
 const contents = new Map(pages.map((file) => [file, readFileSync(file, 'utf8')]));
-// Product claims the site must never make (see the overhaul brief).
-const forbidden = [
-  [/Complete Collection|Definitive Edition|Final Edition/i, 'forbidden bundle naming'],
-  [/v?2\.0\.18/, 'unreleased version mentioned'],
-  [/Moanakai|Sukhara/i, 'paused expansion advertised'],
-  [/Steam Deck Verified|Deck Verified|Verified on Steam Deck|Playable on Steam Deck/i, 'unofficial Steam Deck badge'],
-  [/online multiplayer (?:is )?(?:available|supported)|play online with/i, 'online multiplayer claim'],
-  [/coming nov(?:ember)? 13/i, 'stale Padmara date'],
-  [/googletagmanager|google-analytics|gtag\(|facebook\.net|hotjar/i, 'tracking script'],
-];
+// Product claims the site must never make (see the overhaul brief). Shared with the Steam news filter.
+import { forbidden, mentionsPrivateName, textProblems } from '../src/content-rules.mjs';
 let commonHeader;
 let commonFooter;
 let checkedLinks = 0;
@@ -138,6 +134,25 @@ assert(!/akatsura[\s\S]{0,400}datetime="20/i.test(game.slice(game.indexOf('id="a
 assert(padmara.includes('datetime="2026-11-10"'), 'Padmara release date incorrect');
 assert(padmara.includes('Requires MegaBlast Mayhem on Steam'), 'DLC base-game requirement missing');
 assert(readFileSync(join(root, 'assets/css/site.css'), 'utf8').includes('prefers-reduced-motion'), 'Reduced motion support missing');
+// Unannounced bundles and projects never appear, in any words (only fingerprints of the names are kept).
+for (const [file, html] of contents) assert(!mentionsPrivateName(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')), `${file.replace(root, '')}: names something the studio keeps private`);
+// Steam news and patch notes: the version follows Steam's newest patch post, and nothing held back slips through.
+assert.equal(site.version, currentVersion(steamData.posts, site.version), 'Displayed version must follow the newest Steam patch post');
+assert(game.includes(`Version ${site.version} is the current public version on Steam.`) && game.includes('href="news.html#patch-notes"'), 'Game page must show the current version and link to the patch notes');
+const newsPage = read('news.html');
+if (latestPatch) assert(newsPage.includes('id="patch-notes"') && newsPage.includes(`data-steam-gid="${latestPatch.gid}"`) && newsPage.includes(latestPatch.url), 'News page must show the newest Steam patch notes');
+for (const post of steamPosts.filter((item) => item.held)) for (const [file, html] of contents) assert(!html.includes(`view/${post.gid}`), `${file.replace(root, '')}: shows a Steam post that was held back`);
+for (const item of allNews.slice(0, 3)) assert(home.includes(`id="news-${item.id}"`), `Homepage latest news must show ${item.id}`);
+// The Steam post formatter: escapes everything, drops pictures and videos, keeps only allowed links,
+// and leaves out a line that breaks a content rule.
+{
+  const sample = '[h1]Fixes[/h1][list][*]Fixed [b]bombs[/b] <script>alert(1)</script>[*]Save 50% off today[*]See [url=https://store.steampowered.com/app/4999100/]the store[/url] or [url=https://example.com/x]elsewhere[/url][/list][img]{STEAM_CLAN_IMAGE}/1/a.png[/img][previewyoutube=abc;full][/previewyoutube]\nLine one\n\nLine two';
+  let omitted = 0;
+  const html = bbcodeToHtml(sample, { allowLink: (href) => href.startsWith('https://store.steampowered.com/'), keep: (part) => (textProblems(part.replace(/<[^>]+>/g, ' ')).length ? (omitted++, '') : part) });
+  assert.equal(html, '<h3>Fixes</h3>\n<ul><li>Fixed <strong>bombs</strong> &lt;script&gt;alert(1)&lt;/script&gt;</li><li>See <a href="https://store.steampowered.com/app/4999100/" target="_blank" rel="noopener noreferrer">the store</a> or elsewhere</li></ul>\n<p>Line one</p>\n<p>Line two</p>', 'Steam post formatting changed unexpectedly');
+  assert.equal(omitted, 1, 'A line with a price must be left out');
+  console.log('PASS: Steam news formatter, content filter and version checked.');
+}
 const bytes = files.reduce((total, file) => total + statSync(file).size, 0);
 console.log(`PASS: ${pages.length} pages share one header/footer; ${checkedLinks} local links/assets checked; metadata, product facts, store links and forbidden claims verified.`);
 console.log(`PASS: All ${files.length} published files also match the repository-root copy, including index.html and .nojekyll.`);

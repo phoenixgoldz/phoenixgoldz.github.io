@@ -1,6 +1,6 @@
 // Shared page sections built from config.mjs and news.mjs.
 import { site, expansions, publicBundles as bundles, expansion, winter } from './config.mjs';
-import { news } from './news.mjs';
+import { allNews } from './steam-news.mjs';
 import { art, image, hasImage, icon, button, steamButton, status } from './components.mjs';
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -22,7 +22,7 @@ export const newsCard = (item, { headingLevel = 3 } = {}) => {
   const event = item.startsAt && item.endsAt ? ` data-news-start="${item.startsAt}" data-news-end="${item.endsAt}"` : '';
   return `<article class="news-card reveal" id="news-${item.id}"${event}><a class="news-card-link" href="${item.link}" target="_blank" rel="noopener noreferrer"><div class="news-card-art">${art(artName, '', { title: item.title, kicker: item.category, ratio: '16 / 9', sizes: '(max-width: 760px) 100vw, 33vw' })}${scheduled ? '<span class="media-tag media-tag-gold" data-news-tag>Upcoming</span>' : ''}</div><div class="news-card-body"><p class="news-meta"><span>${item.category}</span><time datetime="${item.date}">${item.dateLabel}</time></p><h${headingLevel}>${item.title}</h${headingLevel}><p>${item.summary}</p><span class="text-link">${item.linkLabel} ${icon('external')}<span class="visually-hidden"> (opens in a new tab)</span></span></div></a></article>`;
 };
-export const latestNews = (count = 3) => `<div class="news-grid">${news.slice(0, count).map((item) => newsCard(item)).join('')}</div>`;
+export const latestNews = (count = 3) => `<div class="news-grid">${allNews.slice(0, count).map((item) => newsCard(item)).join('')}</div>`;
 
 const tick = '<svg class="tick" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m5 12 4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export const bundleSection = () => `<div class="bundle-grid${bundles.length === 1 ? ' is-single' : ''}">${bundles.map((bundle) => `<article class="bundle-card reveal${bundle.status === 'available' ? ' is-available' : ''}"><div class="bundle-art">${art(bundle.art, `${bundle.name} artwork`, { title: bundle.shortName || bundle.name, kicker: 'Bundle', accent: 'bundle', ratio: '616 / 353', sizes: '(max-width: 900px) 100vw, 33vw' })}</div><div class="bundle-body">${status(bundle.status, bundle.label)}<h3>${bundle.name}</h3><p class="bundle-count">MegaBlast Mayhem + ${bundle.includes.length - 1} expansion${bundle.includes.length > 2 ? 's' : ''}</p><ul class="bundle-includes">${bundle.includes.map((id) => `<li data-accent="${expansion(id).accent}">${id === 'verdantia' ? 'MegaBlast Mayhem with Verdantia' : expansion(id).name}</li>`).join('')}</ul>${bundle.url ? steamButton(bundle.url, `Buy ${bundle.name} on Steam`, { className: 'button-small' }) : '<p class="bundle-note">Not on sale yet. It will appear on Steam when it’s ready.</p>'}</div></article>`).join('')}</div>

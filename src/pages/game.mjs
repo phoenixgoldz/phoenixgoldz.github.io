@@ -120,7 +120,7 @@ export default {
             <li><strong>Steam Deck work.</strong> Developer-tested on Steam Deck OLED.</li>
             <li><strong>Expansion ready.</strong> Works with Padmara and prepares for Sylvaria.</li>
           </ul>
-          <p class="fine-print">Version ${site.version} is the current public version on Steam.</p>
+          <p class="fine-print">Version ${site.version} is the current public version on Steam. <a href="news.html#patch-notes">Read the latest patch notes</a>.</p>
         </div>
         <figure class="region-feature reveal"><div class="framed-art">${image('verdantia-arena', 'The festival arena of Verdantia, lit by fireworks', { sizes: '(max-width: 1000px) 100vw, 50vw' })}</div></figure>
       </div>

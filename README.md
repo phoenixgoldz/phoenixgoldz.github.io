@@ -23,9 +23,15 @@ The complete deployable site is in `dist/` and is also generated at the reposito
 
 ```text
 .github/workflows/deploy.yml  Optional, manually triggered Actions deployment
+.github/workflows/steam-news.yml  Every 30 minutes: fetch Steam news, rebuild, check, commit if changed
+scripts/fetch-steam-news.mjs  Saves Steam announcements and patch notes to src/data/steam-news.json
 src/
   config.mjs                 Steam links, release status, expansions, bundles, navigation
-  news.mjs                   News entries (newest first)
+  news.mjs                   Hand-written news entries (newest first)
+  steam-news.mjs             Joins them with the Steam posts and picks the latest patch notes
+  data/steam-news.json       Saved copy of the Steam posts (updated by the workflow; don't edit by hand)
+  content-rules.mjs          Claims and names the site never shows (used by the checks and the Steam filter)
+  bbcode.mjs                 Turns a Steam post's formatting into safe HTML
   layout.mjs                 Shared document, navigation, footer and structured data
   components.mjs             Image, artwork slot, button, badge and trailer markup
   blocks.mjs                 Expansion cards, news cards, bundle comparison, Steam Deck
@@ -62,9 +68,18 @@ All product facts live in `src/config.mjs`. Change a status there and every card
 
 - `expansions`: `status` is `available`, `coming` or `development`. Coming expansions show a wishlist button and their target date if they have one; in-development expansions show no date. Sylvaria is `available` (released Dec 17, 2026); Akatsura is `coming` with no date.
 - `bundles`: a bundle gets a Steam button only when it has a `url` and `status: 'available'`.
-- `site.version`: the current public game version.
+- `site.version`: the current public game version. It follows the newest Steam post whose title names a version (for example "v2.0.20"), so it updates by itself.
 
-To publish news, add an object at the top of `src/news.mjs`. Use `status: 'scheduled'` for dated plans (shown as Upcoming) and `published` for things that have happened. Link each item to its official Steam page or announcement.
+### Steam news and patch notes (automatic)
+
+Post on Steam as usual (MegaBlast Mayhem, app `4999100`, Community Announcements). Within about half an hour the workflow in `.github/workflows/steam-news.yml` fetches it, rebuilds the site, runs every check and commits the update to `main`; GitHub Pages then publishes it. The newest post appears in the homepage news, the news page shows the newest patch notes in full (a post counts as patch notes when its title names a version, like "v2.0.21", or Steam tags it as patch notes), and the displayed version follows it. To update straight away, open **Actions → Update Steam news and patch notes → Run workflow**.
+
+- If Steam can't be reached, the saved copy stays and the site keeps showing the last good news.
+- Each post passes the same content rules as the rest of the site (`src/content-rules.mjs`). A post that names an unannounced bundle or project is held back entirely; any other line that breaks a rule (a price, a release date for Akatsura, and so on) is left out, with a note that the full post is on Steam.
+- Pictures and videos in Steam posts aren't copied; cards use the site's approved artwork. Links are kept only to Steam and this site.
+- The workflow commits to `main`, so run `git pull` before you push changes of your own.
+
+To add a hand-written news item, add an object at the top of `src/news.mjs`. Use `status: 'scheduled'` for dated plans (shown as Upcoming) and `published` for things that have happened. Link each item to its official Steam page or announcement.
 
 Steam app IDs: base game `4999100`, demo `5016620` (set `site.demo` to `null` in `config.mjs` to hide it), Padmara `5035440`, Sylvaria `5035450`, Akatsura `5035460`. Bundles: MegaBlast Mayhem: Explosive Visual Bundle `84588`. Bundles marked `hidden: true` in `config.mjs` stay off every page.
 

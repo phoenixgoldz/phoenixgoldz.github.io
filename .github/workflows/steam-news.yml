@@ -1,0 +1,57 @@
+name: Update Steam news and patch notes
+
+# Every 30 minutes, fetch MegaBlast Mayhem's Steam announcements (app 4999100), rebuild the site, run every
+# site check, and commit only if something changed. GitHub Pages then publishes main as usual.
+# If Steam can't be reached, the saved copy in src/data/steam-news.json stays and the site is unchanged.
+# Actions tab → "Update Steam news and patch notes" → Run workflow updates the site straight away.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  # Review-branch test run only. Remove this trigger before merging to main.
+  push:
+    branches: [feature/steam-news-feed]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: steam-news-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch the latest Steam news
+        run: node scripts/fetch-steam-news.mjs
+      - name: Build the website
+        run: npm run build
+      - name: Run every site check
+        run: npm run check
+      - name: Commit the update if anything changed
+        id: save
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing new on Steam. The site is already up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update Steam news and patch notes"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Ask GitHub Pages to publish the update
+        if: steps.save.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
