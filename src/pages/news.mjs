@@ -9,14 +9,12 @@ const patchNotes = (site) => {
   if (!latestPatch) return '';
   const earlier = patchPosts.slice(1, 6);
   const steamLink = `<a class="text-link" href="${latestPatch.url}" target="_blank" rel="noopener noreferrer">${latestPatch.html ? 'Read this post on Steam' : 'Read the full patch notes on Steam'}<span class="visually-hidden"> (opens in a new tab)</span></a>`;
-  return `
-  <section class="section" id="patch-notes" aria-labelledby="patch-notes-title"><div class="container patch-notes-layout">
+  return `<section class="section" id="patch-notes" aria-labelledby="patch-notes-title"><div class="container patch-notes-layout">
     <article class="patch-notes reveal" data-steam-gid="${latestPatch.gid}">
       <p class="eyebrow">Latest patch notes · <time datetime="${latestPatch.date}">${latestPatch.dateLabel}</time></p>
       <h2 id="patch-notes-title">${escape(latestPatch.title)}</h2>
       ${latestPatch.html ? `<div class="patch-notes-body">${latestPatch.html}</div>` : `<p class="lede">The full notes for this update are on Steam.</p>`}
-      ${latestPatch.omitted ? '<p class="fine-print">A few lines of this post are only shown on Steam.</p>' : ''}
-      <p class="patch-notes-source">${steamLink}</p>
+      ${latestPatch.omitted ? '<p class="fine-print">A few lines of this post are only shown on Steam.</p>\n      ' : ''}<p class="patch-notes-source">${steamLink}</p>
     </article>
     ${earlier.length ? `<aside class="patch-notes-earlier reveal" aria-labelledby="earlier-patches-title"><h3 id="earlier-patches-title">Earlier patch notes</h3><ul>${earlier.map((post) => `<li><a href="${post.url}" target="_blank" rel="noopener noreferrer"><span>${escape(post.title)}</span><time datetime="${post.date}">${post.dateLabel}</time><span class="visually-hidden"> (opens in a new tab)</span></a></li>`).join('')}</ul>${button(site.news, 'All news on Steam', { external: true, secondary: true })}</aside>` : ''}
   </div></section>`;

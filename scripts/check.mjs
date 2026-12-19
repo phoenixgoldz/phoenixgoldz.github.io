@@ -141,7 +141,7 @@ assert.equal(site.version, currentVersion(steamData.posts, site.version), 'Displ
 assert(game.includes(`Version ${site.version} is the current public version on Steam.`) && game.includes('href="news.html#patch-notes"'), 'Game page must show the current version and link to the patch notes');
 const newsPage = read('news.html');
 if (latestPatch) assert(newsPage.includes('id="patch-notes"') && newsPage.includes(`data-steam-gid="${latestPatch.gid}"`) && newsPage.includes(latestPatch.url), 'News page must show the newest Steam patch notes');
-for (const post of steamPosts.filter((item) => item.held)) for (const [file, html] of contents) assert(!html.includes(`view/${post.gid}`), `${file.replace(root, '')}: shows a Steam post that was held back`);
+for (const post of steamPosts.filter((item) => item.held)) for (const [file, html] of contents) assert(!html.includes(post.url), `${file.replace(root, '')}: shows a Steam post that was held back`);
 for (const item of allNews.slice(0, 3)) assert(home.includes(`id="news-${item.id}"`), `Homepage latest news must show ${item.id}`);
 // The Steam post formatter: escapes everything, drops pictures and videos, keeps only allowed links,
 // and leaves out a line that breaks a content rule.

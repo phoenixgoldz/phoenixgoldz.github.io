@@ -2,6 +2,8 @@
 // Everything is escaped first; only a short list of known tags becomes markup. Pictures and videos
 // are left out (the site never hotlinks Steam images), and links are kept only when allowLink says so.
 
+// Steam's placeholder for its own image server; images are never copied, so the address is removed too.
+const clanImage = /\{STEAM_CLAN_IMAGE\}\S*/g;
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const known = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'b', 'i', 'u', 's', 'strike', 'url', 'list', 'olist', 'ul', 'ol', '*', 'li', 'p', 'hr', 'img', 'previewyoutube', 'video', 'quote', 'code', 'noparse', 'spoiler', 'table', 'tr', 'th', 'td', 'emoticon', 'carousel', 'dynamiclink']);
@@ -17,10 +19,13 @@ export function parse(source = '') {
   const root = { tag: 'root', children: [] };
   const stack = [root];
   const top = () => stack[stack.length - 1];
-  const pattern = /\[(\/?)([a-z0-9*]+)(?:=([^\]]*))?\]/gi;
+  // [tag], [/tag], [tag=value] and the newer [tag attr="value" ...] form.
+  const pattern = /\[(\/?)([a-z0-9*]+)(?:=("[^"]*"|[^\]\s]*)|((?:\s+[a-z_-]+="[^"]*")+))?\s*\]/gi;
   let last = 0;
   for (const match of source.matchAll(pattern)) {
-    const [whole, closing, rawName, attr] = match;
+    const [whole, closing, rawName, value, attributes] = match;
+    // Only a link's address matters here; alignment and other attributes are ignored.
+    const attr = value ?? attributes?.match(/\b(?:href|url)="([^"]*)"/i)?.[1];
     const name = rawName.toLowerCase();
     if (!known.has(name)) continue;
     if (match.index > last) top().children.push(source.slice(last, match.index));
@@ -40,7 +45,7 @@ export function parse(source = '') {
       stack.push(item);
       continue;
     }
-    const node = { tag, attr: attr?.replace(/^["']|["']$/g, ''), children: [] };
+    const node = { tag, attr: attr?.replace(/^["']|["']$/g, '').trim(), children: [] };
     top().children.push(node);
     if (!voids.has(name)) stack.push(node);
   }
@@ -50,7 +55,7 @@ export function parse(source = '') {
 
 // Plain text, with line breaks between blocks and list items. Used for excerpts and checks.
 export function toText(node) {
-  if (typeof node === 'string') return node;
+  if (typeof node === 'string') return node.replace(clanImage, '');
   if (dropped.has(node.tag)) return '';
   const inner = node.children.map(toText).join('');
   if (node.tag === 'li') return `\n• ${inner.trim()}\n`;
@@ -72,7 +77,7 @@ const linkText = (node) => node.children.map(toText).join('').trim();
 const hrefOf = (node) => (node.attr || linkText(node)).trim();
 
 function inline(node, options) {
-  if (typeof node === 'string') return escape(node).replace(/\r?\n/g, '<br>');
+  if (typeof node === 'string') return escape(node.replace(clanImage, '')).replace(/\r?\n/g, '<br>');
   if (dropped.has(node.tag)) return '';
   const inner = node.children.map((child) => inline(child, options)).join('');
   switch (node.tag) {

@@ -16,18 +16,20 @@ const fetchCount = 20;
 const target = fileURLToPath(new URL('../src/data/steam-news.json', import.meta.url));
 // Only the studio's own posts (Steam's "Community Announcements"), never third-party press feeds.
 const endpoint = `https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=${appId}&count=${fetchCount}&maxlength=0&feeds=steam_community_announcements&format=json`;
+// The news API's post ids differ from the ids in Steam's public post addresses, so each post's address comes from
+// the store's news feed (matched by title). A post the feed doesn't list links through Steam's own redirect.
+const feed = `https://store.steampowered.com/feeds/news/app/${appId}/`;
+const fallbackUrl = (gid) => `https://store.steampowered.com/news/externalpost/steam_community_announcements/${gid}`;
 
 const warn = (message) => console.log(process.env.GITHUB_ACTIONS ? `::warning::${message}` : `Warning: ${message}`);
 
-async function download() {
-  const from = process.argv.indexOf('--from');
-  if (from > 0) return JSON.parse(readFileSync(process.argv[from + 1], 'utf8'));
+async function get(url, as) {
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const response = await fetch(endpoint, { headers: { 'User-Agent': 'phoenixgoldz.github.io news sync' }, signal: AbortSignal.timeout(20000) });
+      const response = await fetch(url, { headers: { 'User-Agent': 'phoenixgoldz.github.io news sync' }, signal: AbortSignal.timeout(20000) });
       if (!response.ok) throw new Error(`Steam answered HTTP ${response.status}`);
-      return await response.json();
+      return as === 'json' ? await response.json() : await response.text();
     } catch (error) {
       lastError = error;
       await new Promise((done) => setTimeout(done, attempt * 3000));
@@ -36,7 +38,30 @@ async function download() {
   throw lastError;
 }
 
-export function normalizePosts(payload) {
+const decode = (text) => text.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code))).replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16))).replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+const sameTitle = (text) => text.normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
+
+// Title -> public address, from the store's RSS feed. Only addresses of this game's Steam news pages are accepted.
+export function feedLinks(xml = '') {
+  const links = new Map();
+  for (const [, item] of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const title = decode(item.match(/<title>([\s\S]*?)<\/title>/)?.[1] || '');
+    const link = decode(item.match(/<link>([\s\S]*?)<\/link>/)?.[1] || '');
+    if (title && new RegExp(`^https://store\\.steampowered\\.com/news/app/${appId}/view/\\d+$`).test(link)) links.set(sameTitle(title), link);
+  }
+  return links;
+}
+
+async function download() {
+  const from = process.argv.indexOf('--from');
+  if (from > 0) return { payload: JSON.parse(readFileSync(process.argv[from + 1], 'utf8')), links: new Map() };
+  const payload = await get(endpoint, 'json');
+  let links = new Map();
+  try { links = feedLinks(await get(feed, 'text')); } catch (error) { warn(`Steam's news feed couldn't be read (${error.message}); new posts link through Steam's redirect.`); }
+  return { payload, links };
+}
+
+export function normalizePosts(payload, links = new Map()) {
   const items = payload?.appnews?.newsitems;
   if (!Array.isArray(items)) throw new Error('Steam returned no news list');
   return items
@@ -46,7 +71,7 @@ export function normalizePosts(payload) {
       gid: String(item.gid),
       title: item.title.trim(),
       date: new Date(item.date * 1000).toISOString(),
-      url: `https://store.steampowered.com/news/app/${appId}/view/${item.gid}`,
+      url: links.get(sameTitle(item.title)) || fallbackUrl(item.gid),
       tags: Array.isArray(item.tags) ? item.tags.filter((tag) => typeof tag === 'string').sort() : [],
       contents: typeof item.contents === 'string' ? item.contents : '',
     }));
@@ -58,14 +83,20 @@ export function merge(previous, fetched) {
   if (!fetched.length) return previous;
   const oldestFetched = Math.min(...fetched.map((post) => Date.parse(post.date)));
   const older = previous.filter((post) => Date.parse(post.date) < oldestFetched && !fetched.some((item) => item.gid === post.gid));
-  return [...fetched, ...older].sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || b.gid.localeCompare(a.gid)).slice(0, keep);
+  // A post keeps the public address found earlier if the feed no longer lists it.
+  const withLinks = fetched.map((post) => {
+    const before = previous.find((item) => item.gid === post.gid);
+    return post.url.includes('/externalpost/') && before?.url.includes('/view/') ? { ...post, url: before.url } : post;
+  });
+  return [...withLinks, ...older].sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || b.gid.localeCompare(a.gid)).slice(0, keep);
 }
 
 async function main() {
   const saved = existsSync(target) ? JSON.parse(readFileSync(target, 'utf8')) : { appId, posts: [] };
   let fetched;
   try {
-    fetched = normalizePosts(await download());
+    const { payload, links } = await download();
+    fetched = normalizePosts(payload, links);
   } catch (error) {
     warn(`Steam news not updated, keeping the saved copy (${error.message}).`);
     return;

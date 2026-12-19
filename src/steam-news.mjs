@@ -55,8 +55,11 @@ export const steamPosts = (steam.posts || []).map((post) => {
     },
   });
   const text = body ? unescape(body.replace(/<\/(?:p|h3|h4|li|pre)>|<br>|<hr>/g, '\n')) : '';
-  // Skip the opening line when it only repeats the title.
-  const lead = text.split('\n').filter((line) => line.trim() && line.trim() !== post.title.trim()).join(' ');
+  // A card's summary comes from the post's paragraphs (not its banner headings) when it has any,
+  // skipping an opening line that only repeats the title.
+  const paragraphs = [...body.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((match) => unescape(match[1].replace(/<br>/g, ' ')).trim());
+  const lines = paragraphs.length ? paragraphs : text.split('\n');
+  const lead = lines.filter((line) => line.trim() && line.trim() !== post.title.trim()).join(' ');
   let summary = lead ? excerpt(lead) : '';
   if (summary && textProblems(summary).length) summary = '';
   // If most of a post had to be left out, the site sends readers to Steam instead of showing a patchy version.
@@ -72,16 +75,17 @@ export const heldPosts = steamPosts.filter((post) => post.held);
 
 // News card data for a Steam post, in the same shape as the hand-written items.
 const card = (post) => ({
-  id: `steam-${post.gid}`, steamGid: post.gid, date: post.date, dateLabel: post.dateLabel, status: 'published',
+  id: `steam-${post.gid}`, date: post.date, dateLabel: post.dateLabel, status: 'published',
   category: post.patch ? 'Patch notes' : 'Announcement', title: escape(post.title), art: artFor(post.title),
   summary: escape(post.summary || 'Read the full post on Steam.'), link: post.url, linkLabel: post.patch ? 'Read the patch notes' : 'Read on Steam',
 });
 
-// Hand-written items stay as written. A Steam post they already cover (steamGid) isn't shown twice.
-const covered = new Set(curated.map((item) => item.steamGid).filter(Boolean));
+// Hand-written items stay as written. A Steam post they already cover (steamPost) isn't shown twice.
+const covered = new Set(curated.map((item) => item.steamPost).filter(Boolean));
+const isCovered = (post) => covered.has(post.url.match(/\/view\/(\d+)$/)?.[1]);
 const time = (item) => Date.parse(item.date.length === 7 ? `${item.date}-01` : item.date);
 const scheduled = curated.filter((item) => item.status === 'scheduled');
-const published = [...curated.filter((item) => item.status !== 'scheduled'), ...shownPosts.filter((post) => !covered.has(post.gid)).map(card)]
+const published = [...curated.filter((item) => item.status !== 'scheduled'), ...shownPosts.filter((post) => !isCovered(post)).map(card)]
   .sort((a, b) => time(b) - time(a));
 export const allNews = [...scheduled, ...published];
 
