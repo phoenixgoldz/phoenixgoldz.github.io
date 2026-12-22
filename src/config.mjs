@@ -80,6 +80,8 @@ export const winter = { announcement: 'https://store.steampowered.com/news/app/4
 export const echoes = {
   name: 'Echoes of Verdantia', fullTitle: 'Eucalyptus Edge: Echoes of Verdantia', page: 'echoes-of-verdantia.html',
   status: 'coming', label: 'Coming soon', appId: 5946380, store: null,
+  // Its Steam community hub opens with the store page. The support page links it only once `store` is set.
+  community: 'https://steamcommunity.com/app/5946380/discussions/',
   tagline: 'The roots are waking. The world is coming apart.',
 };
 
