@@ -1,6 +1,6 @@
 import { image, hasImage, icon, button, steamButton, sectionHeading, status } from '../components.mjs';
 import { expansionGrid, latestNews, seasonalSection } from '../blocks.mjs';
-import { publicBundles as bundles } from '../config.mjs';
+import { publicBundles as bundles, echoes } from '../config.mjs';
 
 const explosive = bundles.find((bundle) => bundle.status === 'available');
 const backdrop = hasImage('library-hero')
@@ -45,6 +45,23 @@ export default {
         <ul class="pill-list"><li>${icon('users')}Up to 4 local players</li><li>${icon('robot')}Solo against AI bots</li><li>${icon('map')}Region Tour</li><li>${icon('controller')}Full controller support</li></ul>
         <div class="actions">${steamButton(site.steam, 'Buy on Steam')}${site.demo ? button(site.demo, 'Play the free demo', { external: true, secondary: true }) : ''}</div>
         <a class="text-link" href="megablast-mayhem.html">Discover the game ${icon('arrow')}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section coming-soon" id="coming-soon" aria-labelledby="echoes-home-title" data-accent="verdantia">
+    <div class="container featured-layout">
+      <div class="featured-copy reveal">
+        <p class="coming-soon-status">${status('coming', echoes.label)}</p>
+        <p class="eyebrow">A new Eucalyptus Edge adventure</p>
+        <h2 id="echoes-home-title">${echoes.name}</h2>
+        <p class="tagline">${echoes.tagline}</p>
+        <p>An isometric action roguelite for one player, or two players in online co-op. Choose a hero, descend into the ancient roots beneath Verdantia and fight to bring the Sanctuary back to life.</p>
+        <ul class="pill-list"><li>${icon('robot')}Single-player</li><li>${icon('users')}Two-player online co-op</li><li>${icon('shuffle')}Action roguelite</li></ul>
+        <div class="actions">${button(echoes.page, `Explore ${echoes.name}`)}${echoes.store ? steamButton(echoes.store, 'Wishlist on Steam', { secondary: true }) : ''}</div>
+      </div>
+      <div class="featured-media reveal">
+        <a class="featured-shot" href="${echoes.page}">${image('echoes-key-art', 'Echoes of Verdantia key art: Banjo and Taro face Blighted creatures in a dark forest', { sizes: '(max-width: 1000px) 100vw, 55vw' })}<span class="media-tag">Key art · Coming soon</span></a>
       </div>
     </div>
   </section>

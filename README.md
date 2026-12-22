@@ -66,6 +66,10 @@ All product facts live in `src/config.mjs`. Change a status there and every card
 
 To publish news, add an object at the top of `src/news.mjs`. Use `status: 'scheduled'` for dated plans (shown as Upcoming) and `published` for things that have happened. Link each item to its official Steam page or announcement.
 
+### Echoes of Verdantia (coming soon)
+
+`echoes-of-verdantia.html` announces Eucalyptus Edge: Echoes of Verdantia (Steam app `5946380`). Its facts live in `echoes` in `src/config.mjs` and its page in `src/pages/echoes.mjs`. While `echoes.store` is `null` the site shows no Steam or wishlist button for it. When its Steam store page is public, set `store` to `https://store.steampowered.com/app/5946380/`, then run `npm run build` and `npm run check`. The check fails if the page shows a release date, more than two-player co-op, or a Steam Deck test claim before the studio announces one.
+
 Steam app IDs: base game `4999100`, demo `5016620` (set `site.demo` to `null` in `config.mjs` to hide it), Padmara `5035440`, Sylvaria `5035450`, Akatsura `5035460`. Bundles: MegaBlast Mayhem: Explosive Visual Bundle `84588`. Bundles marked `hidden: true` in `config.mjs` stay off every page.
 
 ## Adding official artwork

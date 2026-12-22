@@ -34,6 +34,16 @@ Art supplied by the studio on Dec 11, 2026 (originals kept outside the repositor
 | `akatsura-gameplay.webp` | `akatsura-gameplay-1920x1080.png` | resized to 1600 × 900 (+ small) | Akatsura section, labeled in development |
 | `padmara-gameplay.webp`, `lotus-gardens.webp` | Padmara in-game captures | as committed | Padmara section and Padmara page |
 
+Echoes of Verdantia art supplied by the studio on Dec 22, 2026 (final Steam capsule set and development-build captures; originals kept outside the repository):
+
+| Site file | Made from | Size used | Where it appears |
+| --- | --- | --- | --- |
+| `echoes-key-art.webp` | `main_capsule_1232x706.png` | 1232 × 706 (+ small) | Echoes page hero, homepage Coming soon section |
+| `echoes-hero.webp` | `library_hero_3840x1240.png` | resized to 1920 × 620 (+ small) | Echoes page hero backdrop |
+| `echoes-logo.webp` | `library_logo_full_1280x852.png` | resized to 900 × 599, transparent | Echoes page closing panel |
+| `echoes-shot-verdantia-grove.webp`, `echoes-shot-akatsura-festival.webp`, `echoes-shot-guardian.webp`, `echoes-shot-purification.webp` | 1920 × 1080 in-game captures | resized to 1600 × 900 (+ small) | Echoes page screenshots, labeled Work in progress |
+| `og-echoes-of-verdantia.jpg` | `main_capsule_1232x706.png` | center crop to 1200 × 630 (link previews) | Echoes page link previews |
+
 The priced Winter Sale social images are kept off the site because prices change on Steam.
 
 Other bundle capsules in the originals folder are not used until the studio announces those bundles.

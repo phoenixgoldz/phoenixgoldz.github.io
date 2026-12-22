@@ -73,6 +73,16 @@ export const publicBundles = bundles.filter((bundle) => !bundle.hidden);
 // announcement: the official Steam announcement for the Winter Celebration (supplied by the studio, Dec 11 2026).
 export const winter = { announcement: 'https://store.steampowered.com/news/app/4999100/view/729183157176239238?l=english', start: '2026-12-17T10:00:00-08:00', end: '2027-01-04', endsAt: '2027-01-04T10:00:00-08:00', label: 'December 17, 2026 at 10 AM Pacific (11 AM Mountain) to January 4, 2027 at 10 AM Pacific (11 AM Mountain)' };
 
+// Eucalyptus Edge: Echoes of Verdantia, announced as coming soon (Dec 22 2026). Steam app 5946380.
+// Its Steam store page isn't public yet, so `store` is null and no Steam or wishlist button shows for it.
+// When the store page is live, set store to 'https://store.steampowered.com/app/5946380/' and rebuild:
+// the wishlist buttons appear on its page and the homepage. No release date has been announced, so none is shown.
+export const echoes = {
+  name: 'Echoes of Verdantia', fullTitle: 'Eucalyptus Edge: Echoes of Verdantia', page: 'echoes-of-verdantia.html',
+  status: 'coming', label: 'Coming soon', appId: 5946380, store: null,
+  tagline: 'The roots are waking. The world is coming apart.',
+};
+
 // Primary navigation stays short on purpose. Everything else lives in page links and the footer.
 export const navigation = [
   ['home', 'index.html', 'Home'],
@@ -80,7 +90,7 @@ export const navigation = [
 ];
 
 export const footerGroups = [
-  ['Games', [['megablast-mayhem.html', 'MegaBlast Mayhem'], ['megablast-mayhem.html#expansions', 'Expansions'], ['padmara.html', 'Padmara'], ['megablast-mayhem.html#bundles', 'Bundles']]],
+  ['Games', [['megablast-mayhem.html', 'MegaBlast Mayhem'], ['echoes-of-verdantia.html', 'Echoes of Verdantia'], ['megablast-mayhem.html#expansions', 'Expansions'], ['padmara.html', 'Padmara'], ['megablast-mayhem.html#bundles', 'Bundles']]],
   ['Studio', [['studio.html', 'About the studio'], ['news.html', 'News'], ['press.html', 'Press &amp; media']]],
   ['Help', [['support.html', 'Player support'], ['megablast-mayhem.html#steam-deck', 'Steam Deck'], ['health-warning.html', 'Health &amp; safety'], ['privacy.html', 'Privacy'], ['terms.html', 'Terms']]],
 ];
