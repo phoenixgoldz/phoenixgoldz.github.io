@@ -11,6 +11,35 @@
     "width": 1232,
     "height": 706
   },
+  "echoes-hero": {
+    "width": 1920,
+    "height": 620
+  },
+  "echoes-key-art": {
+    "width": 1232,
+    "height": 706
+  },
+  "echoes-logo": {
+    "width": 900,
+    "height": 599,
+    "small": false
+  },
+  "echoes-shot-akatsura-festival": {
+    "width": 1600,
+    "height": 900
+  },
+  "echoes-shot-guardian": {
+    "width": 1600,
+    "height": 900
+  },
+  "echoes-shot-purification": {
+    "width": 1600,
+    "height": 900
+  },
+  "echoes-shot-verdantia-grove": {
+    "width": 1600,
+    "height": 900
+  },
   "library-hero": {
     "width": 1920,
     "height": 620

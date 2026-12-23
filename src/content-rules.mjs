@@ -2,7 +2,7 @@
 // built page, and src/steam-news.mjs applies them to each Steam post before it reaches a page,
 // so a post that breaks a rule is trimmed or held back instead of failing the automatic update.
 import { createHash } from 'node:crypto';
-import { site, publicBundles } from './config.mjs';
+import { site, publicBundles, echoes } from './config.mjs';
 
 // Rules check.mjs has always applied to whole pages.
 export const forbidden = [
@@ -31,15 +31,14 @@ const textRules = [
   [/megablast-key-art|bamboo-harbor|crystal-caverns|eucalyptus-summit|frostpine-ridge|sunbaked-outback/, 'retired artwork'],
 ];
 
-// Names the studio keeps private (unannounced bundles and projects). This repository is public, so only
-// their SHA-256 fingerprints are kept here, never the names. To add one, hash the phrase after normalize().
+// Names the studio keeps private (unannounced bundles). This repository is public, so only their SHA-256
+// fingerprints are kept here, never the names. To add one, hash the phrase after normalize(); remove its
+// lines once the studio announces it.
 const privateNames = new Set([
   '66015cdef53c50a52f34ebcf21a3e766c65d0435e0f66bff2befc266cdbacd31',
   '2ea4c8711b87cf32748d4aedcad4085e8f4c449d05e4baaae08fc68633e61aad',
   '67863cac1823e66388826fb1f22a12e8281d2ba92f6f7655a7f9433207cb7d4f',
   '6a72622abf9a68d4949bf600a0afc16b37950eafaeb8a80808a00aee5776c401',
-  '40bf619220c3db7803ff88a65cba5762026b8e7858509ee55d8de6dea37c2755',
-  'c1998f976c2f0df30cd769ff5462a85ed96f5f025366483f9a559021b55c71fa',
 ]);
 export const normalize = (text) => text.normalize('NFKD').toLowerCase().replace(/&amp;/g, '&').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
 export function mentionsPrivateName(text) {
@@ -59,6 +58,8 @@ export function textProblems(text) {
   for (const match of text.matchAll(/store\.steampowered\.com\/bundle\/(\d+)/g)) {
     if (!publicBundles.some((bundle) => String(bundle.id) === match[1])) problems.push('link to a bundle that is not public');
   }
+  // Echoes of Verdantia's Steam page isn't linked until config.mjs gives its store address.
+  if (!echoes.store && text.includes(`/app/${echoes.appId}`)) problems.push('Echoes of Verdantia store link before its page is public');
   if (mentionsPrivateName(text)) problems.push('private name');
   return problems;
 }

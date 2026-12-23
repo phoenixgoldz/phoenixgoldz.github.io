@@ -1,11 +1,13 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, rmdirSync, writeFileSync } from 'node:fs';
-import { resolve, relative, join } from 'node:path';
+import { resolve, relative, join, sep } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { layout } from '../src/layout.mjs';
 import { site } from '../src/config.mjs';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const output = resolve(root, 'dist');
+// Published paths are written with forward slashes. Windows gives backslashes, so compare in one form.
+const fromRoot = (target) => relative(root, target).split(sep).join('/');
 const pageFolder = resolve(root, 'src/pages');
 
 export async function build() {
@@ -65,7 +67,7 @@ export async function build() {
     const top = path.split('/')[0];
     if (path.includes('/') ? !['assets', 'pages'].includes(top) : !/^(?:[\w.-]+\.html|sitemap\.xml|robots\.txt|\.nojekyll)$/.test(path)) throw new Error(`Unexpected published file: ${path}`);
     const destination = resolve(root, path);
-    if (relative(root, destination) !== path || isPreserved(path)) throw new Error(`Unexpected root publication target: ${path}`);
+    if (fromRoot(destination) !== path || isPreserved(path)) throw new Error(`Unexpected root publication target: ${path}`);
     if (existsSync(destination) && !previous.has(path) && !readFileSync(destination).equals(readFileSync(join(output, path)))) {
       throw new Error(`${path} exists in the repository root but was not made by this build. Move it into public/ (or src/) and build again. If dist/ was deleted, restore it first with "git checkout -- dist". Nothing was overwritten.`);
     }
@@ -73,7 +75,7 @@ export async function build() {
   for (const path of previous) {
     if (produced.has(path) || isPreserved(path)) continue;
     const destination = resolve(root, path);
-    if (relative(root, destination) !== path) continue;
+    if (fromRoot(destination) !== path) continue;
     rmSync(destination, { force: true });
     removeEmptyParents(destination);
   }

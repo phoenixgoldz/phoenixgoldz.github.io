@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bundles, publicBundles, site } from '../src/config.mjs';
+import { bundles, publicBundles, site, echoes } from '../src/config.mjs';
 import steamData from '../src/data/steam-news.json' with { type: 'json' };
 import { currentVersion } from '../src/steam-version.mjs';
 import { steamPosts, latestPatch, allNews } from '../src/steam-news.mjs';
@@ -131,6 +131,34 @@ assert(band('akatsura').includes('Coming soon') && !/in development|to be announ
 for (const [page, html] of contents) assert(!/Sylvaria[^<]{0,40}targeting|Wishlist Sylvaria|Sylvaria is coming soon/i.test(html), `${page} still shows Sylvaria as upcoming`);
 for (const [page, html] of contents) assert(!/Akatsura[\s\S]{0,200}(In development|to be announced)/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), `${page} still shows Akatsura as in development`);
 assert(!/akatsura[\s\S]{0,400}datetime="20/i.test(game.slice(game.indexOf('id="akatsura"'), game.indexOf('id="akatsura"') + 1600)), 'Akatsura must not show a release date');
+// Echoes of Verdantia is announced as coming soon. Its page says only what the studio has announced.
+{
+  const page = read(echoes.page);
+  const main = page.slice(page.indexOf('<main'), page.indexOf('</main>'));
+  assert(page.includes('<span class="status status-coming">Coming soon</span>'), 'Echoes of Verdantia must show Coming soon');
+  // Taro and Banjo are the two main protagonists (studio direction, Dec 23 2026): first, together, ahead of Wren and Koda.
+  const order = ['<h3>Taro</h3>', '<h3>Banjo</h3>', '<h3>Wren</h3>', '<h3>Koda</h3>'].map((name) => main.indexOf(name));
+  assert(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1])), 'Echoes of Verdantia: heroes read Taro, Banjo, then Wren and Koda');
+  assert((main.match(/Main protagonist/g) || []).length === 2 && main.includes('The Whip Dancer'), 'Echoes of Verdantia: Taro and Banjo are the two main protagonists, and Banjo is The Whip Dancer');
+  assert(home.includes(`href="${echoes.page}"`), 'Homepage must link to the Echoes of Verdantia page');
+  assert(!/<time\b|20\d\d|Next Fest/.test(main), 'Echoes of Verdantia: no release date or event is announced yet');
+  assert(/two players in online co-op/.test(main) && !/(?:three|four|3|4)[ -]player|up to (?:three|four|3|4)/i.test(main), 'Echoes of Verdantia: only two-player online co-op is announced');
+  assert(!/Steam Deck (?:Verified|Playable)|tested on Steam Deck|60 ?FPS/i.test(main), 'Echoes of Verdantia: no Steam Deck test or performance claim');
+  // No Steam link for it anywhere until its store page is public (set echoes.store in config.mjs).
+  if (echoes.store) assert(page.includes(echoes.store) && /Wishlist on Steam/.test(page), 'Echoes of Verdantia wishlist button missing');
+  else for (const [file, html] of contents) assert(!html.includes(`/app/${echoes.appId}`), `${file.replace(root, '')}: links the Echoes of Verdantia store page before it is public`);
+}
+// The support page answers Echoes of Verdantia questions without promising more than is announced.
+{
+  const page = read('support.html');
+  const start = page.indexOf('id="echoes-of-verdantia"');
+  assert(start > 0, 'Support page needs its Echoes of Verdantia section');
+  const section = page.slice(start, page.indexOf('</section>', start));
+  assert(/two players in online co-op/.test(section) && !/<time\b|20\d\d|Next Fest/.test(section), 'Support page: Echoes of Verdantia shows only announced facts, with no date');
+  assert(!/@[\w-]+\.[a-z]{2,}/i.test(page.slice(page.indexOf('<main'), page.indexOf('</main>'))), 'Support page must not publish an email address');
+}
+// The header button sells MegaBlast Mayhem, so it says so on every page (the site covers more than one game).
+assert(/<a class="nav-steam"[^>]*>[\s\S]*?<span>Buy MegaBlast Mayhem<\/span>/.test(home), 'Header Steam button must name MegaBlast Mayhem');
 assert(padmara.includes('datetime="2026-11-10"'), 'Padmara release date incorrect');
 assert(padmara.includes('Requires MegaBlast Mayhem on Steam'), 'DLC base-game requirement missing');
 assert(readFileSync(join(root, 'assets/css/site.css'), 'utf8').includes('prefers-reduced-motion'), 'Reduced motion support missing');

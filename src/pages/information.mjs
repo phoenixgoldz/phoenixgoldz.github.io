@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { button } from '../components.mjs';
 const policies = [
-  ['privacy.html', 'Privacy Policy', 'Privacy information for the PhoenixGold Game Studios website and MegaBlast Mayhem.'],
+  ['privacy.html', 'Privacy Policy', 'Privacy information for the PhoenixGold Game Studios website, MegaBlast Mayhem and Echoes of Verdantia.'],
   ['terms.html', 'Terms of Use', 'Terms of use and ownership information for the PhoenixGold Game Studios website.'],
-  ['health-warning.html', 'Health & Safety', 'Photosensitivity, comfort, and safety information for MegaBlast Mayhem players.'],
+  ['health-warning.html', 'Health & Safety', 'Photosensitivity, comfort, and safety information for players of MegaBlast Mayhem and Echoes of Verdantia.'],
 ];
 export default [
   ...policies.map(([file, title, description]) => ({

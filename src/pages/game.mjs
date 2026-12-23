@@ -118,7 +118,7 @@ export default {
             <li><strong>Improved interfaces.</strong> Clearer navigation and more responsive menus.</li>
             <li><strong>Touchscreen improvements.</strong> Menus that work well on touch screens.</li>
             <li><strong>Steam Deck work.</strong> Developer-tested on Steam Deck OLED.</li>
-            <li><strong>Expansion ready.</strong> Works with Padmara and prepares for Sylvaria.</li>
+            <li><strong>Expansion ready.</strong> Works with the Padmara and Sylvaria expansions.</li>
           </ul>
           <p class="fine-print">Version ${site.version} is the current public version on Steam. <a href="news.html#patch-notes">Read the latest patch notes</a>.</p>
         </div>
