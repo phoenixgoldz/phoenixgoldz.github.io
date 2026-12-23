@@ -140,6 +140,10 @@ assert(!/akatsura[\s\S]{0,400}datetime="20/i.test(game.slice(game.indexOf('id="a
   const page = read(echoes.page);
   const main = page.slice(page.indexOf('<main'), page.indexOf('</main>'));
   assert(page.includes('<span class="status status-coming">Coming soon</span>'), 'Echoes of Verdantia must show Coming soon');
+  // Taro and Banjo are the two main protagonists (studio direction, Dec 23 2026): first, together, ahead of Wren and Koda.
+  const order = ['<h3>Taro</h3>', '<h3>Banjo</h3>', '<h3>Wren</h3>', '<h3>Koda</h3>'].map((name) => main.indexOf(name));
+  assert(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1])), 'Echoes of Verdantia: heroes read Taro, Banjo, then Wren and Koda');
+  assert((main.match(/Main protagonist/g) || []).length === 2 && main.includes('The Whip Dancer'), 'Echoes of Verdantia: Taro and Banjo are the two main protagonists, and Banjo is The Whip Dancer');
   assert(home.includes(`href="${echoes.page}"`), 'Homepage must link to the Echoes of Verdantia page');
   assert(!/<time\b|20\d\d|Next Fest/.test(main), 'Echoes of Verdantia: no release date or event is announced yet');
   assert(/two players in online co-op/.test(main) && !/(?:three|four|3|4)[ -]player|up to (?:three|four|3|4)/i.test(main), 'Echoes of Verdantia: only two-player online co-op is announced');

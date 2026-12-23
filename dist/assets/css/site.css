@@ -353,13 +353,22 @@ small,.fine-print{font-size:.82rem;line-height:1.7;color:var(--faint)}
 .hero-roster h3{font-family:var(--display);font-size:2.1rem;line-height:1;text-transform:uppercase}
 .hero-roster .roster-title{margin-top:.4rem;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,var(--gold))}
 .hero-roster .roster-title+p{margin-top:.9rem;font-size:.95rem}
+.hero-roster-leads{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.hero-roster-leads li{padding:clamp(1.6rem,3vw,2.4rem);border-color:rgba(240,195,90,.45);background:linear-gradient(160deg,color-mix(in srgb,var(--accent,var(--gold)) 20%,transparent),rgba(240,195,90,.05) 75%);box-shadow:0 0 80px -40px var(--accent,var(--gold))}
+.hero-roster-leads h3{font-size:clamp(2.6rem,5vw,3.8rem)}
+.hero-roster-leads .roster-title{font-size:.86rem}
+.hero-roster-leads .roster-title+p{font-size:1.08rem}
+.hero-roster .roster-role{margin-bottom:.7rem;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.roster-subhead{margin:2.2rem 0 1rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero-roster-support{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero-roster-support h3{font-size:1.6rem}
 .roster-note{margin-top:1.5rem}
 .fact-panel{max-width:860px}
 .fact-panel h2{margin-top:.6rem;font-size:clamp(2rem,4vw,3.2rem)}
 .fact-panel .fine-print{margin-top:1.4rem}
 .echoes-logo{width:100%;max-width:320px;margin:0 auto 1.2rem}
 @media (max-width:1000px){.hero-roster{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:420px){.hero-roster{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.hero-roster,.hero-roster-leads,.hero-roster-support{grid-template-columns:minmax(0,1fr)}}
 
 .support-layout .eyebrow+h2{margin-top:.6rem}
 .support-echoes-art{display:block;margin-bottom:1.4rem;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--line)}

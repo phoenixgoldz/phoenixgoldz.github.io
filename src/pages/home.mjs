@@ -56,7 +56,7 @@ export default {
         <p class="eyebrow">A new Eucalyptus Edge adventure</p>
         <h2 id="echoes-home-title">${echoes.name}</h2>
         <p class="tagline">${echoes.tagline}</p>
-        <p>An isometric action roguelite for one player, or two players in online co-op. Choose a hero, descend into the ancient roots beneath Verdantia and fight to bring the Sanctuary back to life.</p>
+        <p>Taro and Banjo lead an isometric action roguelite for one player, or two players in online co-op. Descend into the ancient roots beneath Verdantia and fight to bring the Sanctuary back to life.</p>
         <ul class="pill-list"><li>${icon('robot')}Single-player</li><li>${icon('users')}Two-player online co-op</li><li>${icon('shuffle')}Action roguelite</li></ul>
         <div class="actions">${button(echoes.page, `Explore ${echoes.name}`)}${echoes.store ? steamButton(echoes.store, 'Wishlist on Steam', { secondary: true }) : ''}</div>
       </div>

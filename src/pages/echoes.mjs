@@ -5,17 +5,21 @@ import { echoes } from '../config.mjs';
 // Everything here describes a game still in development. Keep it to what the studio has announced:
 // no release date, no player count beyond two-player online co-op, no hardware claims.
 // The Steam and wishlist buttons appear by themselves once echoes.store is set in config.mjs.
-const heroes = [
+// Echoes of Verdantia is Taro and Banjo's story (studio direction, Dec 23 2026). They come first and
+// share equal prominence everywhere on the site. Wren and Koda are supporting playable heroes.
+const protagonists = [
+  ['Taro', 'The Mystic Tanuki', 'A festival trickster carrying more than he meant to wake.'],
+  ['Banjo', 'The Whip Dancer', 'A sugar glider whose whip never misses its cue.'],
+];
+const supporting = [
   ['Wren', 'The Lightfoot Brawler', 'A kangaroo who settles arguments with her gloves.'],
   ['Koda', 'The Joyful Dynamo', 'Big heart, bigger maul.'],
-  ['Banjo', 'Sugar glider', 'Her whip never misses its cue.'],
-  ['Taro', 'The Mystic Tanuki', 'A festival trickster carrying more than he meant to wake.'],
 ];
 const features = [
   ['bolt', 'Fast, readable combat', 'Dash, strike and cancel your way through ever-changing root chambers.'],
   ['trophy', 'Towering guardians', 'Blight-corrupted guardians test everything you have learned on the way down.'],
   ['heart', 'Heroes who fight differently', 'Every hero has their own weapon, abilities and rhythm.'],
-  ['users', 'Echo Bonds', 'Heroes who fight side by side unlock combined attacks such as the Rootweaver Waltz.'],
+  ['users', 'Echo Bonds', 'Heroes who fight side by side unlock combined attacks, led by Taro and Banjo’s Rootweaver Waltz.'],
   ['plus', 'Pull each other up', 'Go down in battle and your partner can bring you back into the fight.'],
   ['map', 'Replayable expeditions', 'Hand-built and procedural chambers make every descent a little different.'],
   ['star', 'A Sanctuary that remembers', 'Bring home seeds, memories and materials, and watch the camp beneath the Great Eucalyptus grow.'],
@@ -57,7 +61,7 @@ export default {
       <div>
         <p class="lede">On the night of the Festival of a Thousand Lanterns, something ancient stirs beneath Akatsura. Roots that once bound the kingdoms of Verdantia together begin to pull them into one another.</p>
         <p>Snow falls where it never has. Ruins rise in the wrong places. Spirits wander far from home.</p>
-        <p><strong>Eucalyptus Edge: Echoes of Verdantia</strong> is an isometric action roguelite for one player, or two players in online co-op. Choose a hero, descend into the root network and fight to bring the Sanctuary back to life.</p>
+        <p><strong>Eucalyptus Edge: Echoes of Verdantia</strong> is an isometric action roguelite for one player, or two players in online co-op. Taro and Banjo lead the way. Choose your hero, descend into the root network and fight to bring the Sanctuary back to life.</p>
         <ul class="pill-list"><li>${icon('robot')}Single-player</li><li>${icon('users')}Two-player online co-op</li><li>${icon('shuffle')}Action roguelite</li><li>${icon('controller')}Controller, keyboard and mouse</li></ul>
       </div>
     </div>
@@ -65,8 +69,10 @@ export default {
 
   <section class="section section-tinted" aria-labelledby="heroes-title" data-accent="verdantia">
     <div class="container">
-      ${sectionHeading('Heroes worth knowing', 'Choose who goes down <span>into the roots.</span>', 'Four heroes lead the way.', 'heroes-title')}
-      <ul class="hero-roster">${heroes.map(([name, title, line]) => `<li class="reveal"><h3>${name}</h3><p class="roster-title">${title}</p><p>${line}</p></li>`).join('')}</ul>
+      ${sectionHeading('Taro and Banjo’s adventure', 'Two heroes. <span>One bond.</span>', 'This is Taro and Banjo’s story, and the Rootweaver Waltz is their signature Echo Bond.', 'heroes-title')}
+      <ul class="hero-roster hero-roster-leads">${protagonists.map(([name, title, line]) => `<li class="reveal"><p class="roster-role">Main protagonist</p><h3>${name}</h3><p class="roster-title">${title}</p><p>${line}</p></li>`).join('')}</ul>
+      <h3 class="roster-subhead">Fighting alongside them</h3>
+      <ul class="hero-roster hero-roster-support">${supporting.map(([name, title, line]) => `<li class="reveal"><h3>${name}</h3><p class="roster-title">${title}</p><p>${line}</p></li>`).join('')}</ul>
       <p class="fine-print roster-note">More heroes from across the Eucalyptus Edge universe join the journey.</p>
     </div>
   </section>
