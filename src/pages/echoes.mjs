@@ -49,9 +49,22 @@ export default {
         <h1 id="echoes-title" class="display"><span class="visually-hidden">Eucalyptus Edge: </span>Echoes of <span>Verdantia</span></h1>
         <p class="tagline">${echoes.tagline}</p>
         <p class="hero-status">${status('coming', echoes.label)}<span>Windows PC · Release date to be announced</span></p>
-        <div class="actions">${echoes.store ? steamButton(echoes.store, 'Wishlist on Steam') : ''}${button('#about', 'Discover the game', { secondary: Boolean(echoes.store) })}${button('#screenshots', 'See screenshots', { secondary: true })}</div>
+        <div class="actions">${echoes.store ? steamButton(echoes.store, 'Wishlist on Steam') : ''}${button('#trailer', 'Watch the concept trailer', { secondary: Boolean(echoes.store) })}${button('#about', 'Discover the game', { secondary: true })}${button('#screenshots', 'See screenshots', { secondary: true })}</div>
         ${echoes.store ? '' : '<p class="fine-print">The Steam store page isn’t open yet. This page will link to it when it is.</p>'}
       </div>
+    </div>
+  </section>
+
+  <section class="section section-tinted" id="trailer" aria-labelledby="trailer-title" data-accent="verdantia">
+    <div class="container">
+      ${sectionHeading('Concept trailer', 'Coming soon <span>to Steam.</span>', 'A first look at Taro and Banjo’s adventure.', 'trailer-title')}
+      <figure class="trailer-frame reveal">
+        <video controls playsinline preload="none" width="1280" height="720" poster="assets/images/echoes-concept-trailer-poster.jpg" aria-label="Echoes of Verdantia concept trailer, one minute, with sound">
+          <source src="assets/video/echoes-concept-trailer.mp4" type="video/mp4">
+          <a href="assets/video/echoes-concept-trailer.mp4">Download the Echoes of Verdantia concept trailer (MP4)</a>
+        </video>
+        <figcaption class="fine-print">Concept trailer from a development build, so details may change.</figcaption>
+      </figure>
     </div>
   </section>
 
