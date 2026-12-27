@@ -13,7 +13,7 @@ const protagonists = [
 ];
 const supporting = [
   ['Wren', 'The Lightfoot Brawler', 'A kangaroo who settles arguments with her gloves.'],
-  ['Koda', 'The Joyful Dynamo', 'Big heart, bigger maul.'],
+  ['Koda', 'The Joyful Dynamo', 'Big heart, heavy fists, and living roots at his call.'],
 ];
 const features = [
   ['bolt', 'Fast, readable combat', 'Dash, strike and cancel your way through ever-changing root chambers.'],
@@ -27,10 +27,9 @@ const features = [
 ];
 // In-game captures from the development build, resized to 1600 × 900. Promotional art never goes here.
 const screenshots = [
-  ['echoes-shot-verdantia-grove', 'Heroes fight Blighted creatures in a green Verdantia grove, seen from above', 'A Verdantia grove under attack'],
+  ['echoes-shot-snowy-sanctuary', 'Taro stands in the snowy Sanctuary at night while Banjo and Koda rest near a campfire, with a glowing purple portal up the stone steps', 'Snow in the Sanctuary'],
+  ['echoes-shot-root-healing', 'Golden roots spread fresh green grass through the violet Blighted clearing around Taro and Banjo', 'Healing the Rootbound Clearing'],
   ['echoes-shot-akatsura-festival', 'A lantern-lit Akatsura festival street with a red gate, a bridge and cherry blossom', 'Akatsura on the night of the festival'],
-  ['echoes-shot-guardian', 'Two heroes face a large glowing guardian on a dark stone arena', 'A guardian wakes in the roots'],
-  ['echoes-shot-purification', 'Golden light spreads across a stone arena as the Blight is purified', 'Purification: the Blight pushed back'],
 ];
 
 export default {
