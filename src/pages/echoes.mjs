@@ -13,7 +13,7 @@ const protagonists = [
 ];
 const supporting = [
   ['Wren', 'The Lightfoot Brawler', 'A kangaroo who settles arguments with her gloves.'],
-  ['Koda', 'The Joyful Dynamo', 'Big heart, bigger maul.'],
+  ['Koda', 'The Joyful Dynamo', 'Big heart, heavy fists, and living roots at his call.'],
 ];
 const features = [
   ['bolt', 'Fast, readable combat', 'Dash, strike and cancel your way through ever-changing root chambers.'],
