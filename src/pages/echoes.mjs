@@ -29,7 +29,6 @@ const features = [
 const screenshots = [
   ['echoes-shot-sanctuary-snow', 'Taro stands in the snowy Sanctuary at night while Banjo and Koda rest near a campfire, with a glowing purple portal up the stone steps', 'Snow in the Sanctuary'],
   ['echoes-shot-akatsura-festival', 'A lantern-lit Akatsura festival street with a red gate, a bridge and cherry blossom', 'Akatsura on the night of the festival'],
-  ['echoes-shot-purification', 'Golden light spreads across a stone arena as the Blight is purified', 'Purification: the Blight pushed back'],
 ];
 
 export default {
