@@ -41,7 +41,7 @@ Echoes of Verdantia art supplied by the studio on Dec 22, 2026 (final Steam caps
 | `echoes-key-art.webp` | `main_capsule_1232x706.png` | 1232 × 706 (+ small) | Echoes page hero, homepage Coming soon section |
 | `echoes-hero.webp` | `library_hero_3840x1240.png` | resized to 1920 × 620 (+ small) | Echoes page hero backdrop |
 | `echoes-logo.webp` | `library_logo_full_1280x852.png` | resized to 900 × 599, transparent | Echoes page closing panel |
-| `echoes-shot-verdantia-grove.webp`, `echoes-shot-akatsura-festival.webp`, `echoes-shot-sanctuary-snow.webp` (Dec 26, 2026 build), `echoes-shot-purification.webp` | 1920 × 1080 in-game captures | resized to 1600 × 900 (+ small) | Echoes page screenshots, labeled Work in progress |
+| `echoes-shot-akatsura-festival.webp`, `echoes-shot-sanctuary-snow.webp` (Dec 26, 2026 build), `echoes-shot-purification.webp` | 1920 × 1080 in-game captures | resized to 1600 × 900 (+ small) | Echoes page screenshots, labeled Work in progress |
 | `og-echoes-of-verdantia.jpg` | `main_capsule_1232x706.png` | center crop to 1200 × 630 (link previews) | Echoes page link previews |
 
 The priced Winter Sale social images are kept off the site because prices change on Steam.
