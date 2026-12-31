@@ -24,7 +24,7 @@ export const site = {
   },
   // The studio asked for the month only (Dec 11 2026), so no exact day appears on the site.
   release: { iso: '2026-10', label: 'October 2026', short: 'Oct 2026' },
-  version: '2.0.17',
+  version: '2.0.20',
   fullTitle: 'Eucalyptus Edge: MegaBlast Mayhem',
 };
 

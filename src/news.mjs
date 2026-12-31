@@ -19,9 +19,16 @@ export const news = [
     link: 'https://store.steampowered.com/app/5035450/', linkLabel: 'Get Sylvaria on Steam',
   },
   {
+    // Public on Steam since December 17, 2026 (studio records, checked Dec 31 2026).
+    id: 'v2-0-20', date: '2026-12-17', dateLabel: 'Dec 17, 2026', status: 'published', category: 'Update',
+    title: 'Version 2.0.20: fighter animation and arena fixes', art: 'verdantia-remastered-capsule',
+    summary: 'The current public version fixes fighter animations, renames Crystal Mine to Crystal Caverns and rotates each region’s battle music. Full patch notes are on Steam.',
+    link: 'https://store.steampowered.com/news/app/4999100/', linkLabel: 'Read the patch notes',
+  },
+  {
     id: 'v2-0-17', date: '2026-12-10', dateLabel: 'Dec 10, 2026', status: 'published', category: 'Update',
     title: 'Version 2.0.17: Sylvaria compatibility update', art: 'sylvaria-world',
-    summary: 'The current public version prepares MegaBlast Mayhem for the Sylvaria expansion. Full patch notes are on Steam.',
+    summary: 'This update prepared MegaBlast Mayhem for the Sylvaria expansion. Full patch notes are on Steam.',
     link: 'https://store.steampowered.com/news/app/4999100/', linkLabel: 'Read the patch notes',
   },
   {
