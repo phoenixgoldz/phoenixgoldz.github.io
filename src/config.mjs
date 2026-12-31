@@ -15,13 +15,14 @@ export const site = {
   // redirects to the announcements list, so its button is hidden (Dec 11 2026). Set a working address to show it again.
   deckAnnouncement: null,
   steamSupport: 'https://help.steampowered.com/',
-  // The "Gameplay Trailer" hosted on MegaBlast Mayhem's Steam store page (Steam movie 257517139), streamed
-  // from Steam's video servers as HLS. Browsers that can't play it get the Watch on Steam link instead.
-  // If the studio uploads a new store trailer, replace `hls` with the new movie's hls_h264 address.
+  // The trailer on MegaBlast Mayhem's Steam store page, streamed from Steam's video servers as HLS. Browsers that
+  // can't play it get the Watch on Steam link instead. Since Dec 29 2026 the store page shows one trailer, the
+  // "Chaos Trailer" (Steam movie 257599162); the poster is Steam's own thumbnail for it.
+  // If the studio uploads a new store trailer, replace `hls` with the new movie's hls_h264 address and the poster.
   // The YouTube upload (5NC4f3ytp9U) was removed from the site on Dec 11 2026 because it showed "Video unavailable".
   trailer: {
-    title: 'MegaBlast Mayhem gameplay trailer',
-    hls: 'https://video.akamai.steamstatic.com/store_trailers/4999100/904797058/bc131a5dceae41a38d347baa5743e4bcf3765209/1795337523/hls_264_master.m3u8?t=1795338210',
+    title: 'MegaBlast Mayhem Chaos Trailer',
+    hls: 'https://video.akamai.steamstatic.com/store_trailers/4999100/2044363303/7936534a269a3b7ddc68c866888a0ae3b21d1168/1798532604/hls_264_master.m3u8?t=1798533403',
     poster: 'megablast-trailer-poster',
   },
   // The studio asked for the month only (Dec 11 2026), so no exact day appears on the site.
