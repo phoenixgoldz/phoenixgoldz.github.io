@@ -12,18 +12,18 @@ export const news = [
     link: winter.announcement, linkLabel: 'Read the announcement',
   },
   {
-    // Released December 17, 2026 (studio, Dec 18).
-    id: 'sylvaria-released', date: '2026-12-17', dateLabel: 'Dec 17, 2026', status: 'published', category: 'Expansion',
-    title: 'Sylvaria is out now', art: 'sylvaria-capsule',
-    summary: 'The Celtic-inspired Sylvaria expansion is available now on Steam.',
-    link: 'https://store.steampowered.com/app/5035450/', linkLabel: 'Get Sylvaria on Steam',
-  },
-  {
     // Public on Steam since December 31, 2026 (Steam BuildID 27821045, studio, Dec 31 2026).
     id: 'v2-0-20-1', date: '2026-12-31', dateLabel: 'Dec 31, 2026', status: 'published', category: 'Update',
     title: 'Version 2.0.20.1: easier to see, your call when you’re out', art: 'verdantia-remastered-capsule',
     summary: 'The current public version draws fighters larger, adds P1–P4 badges overhead, calms the arena floors and lets you watch the bots or restart once every player is out. It also fixes the Precision Blast achievement.',
     link: 'https://store.steampowered.com/news/app/4999100/', linkLabel: 'Read the patch notes',
+  },
+  {
+    // Released December 17, 2026 (studio, Dec 18).
+    id: 'sylvaria-released', date: '2026-12-17', dateLabel: 'Dec 17, 2026', status: 'published', category: 'Expansion',
+    title: 'Sylvaria is out now', art: 'sylvaria-capsule',
+    summary: 'The Celtic-inspired Sylvaria expansion is available now on Steam.',
+    link: 'https://store.steampowered.com/app/5035450/', linkLabel: 'Get Sylvaria on Steam',
   },
   {
     // Public on Steam since December 17, 2026 (studio records, checked Dec 31 2026).
