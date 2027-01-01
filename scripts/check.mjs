@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bundles, publicBundles, site, echoes } from '../src/config.mjs';
+import { bundles, publicBundles, site, echoes, studioVersion } from '../src/config.mjs';
 import steamData from '../src/data/steam-news.json' with { type: 'json' };
-import { currentVersion } from '../src/steam-version.mjs';
+import { currentVersion, newerVersion } from '../src/steam-version.mjs';
 import { steamPosts, latestPatch, allNews } from '../src/steam-news.mjs';
 import { bbcodeToHtml } from '../src/bbcode.mjs';
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -166,7 +166,7 @@ assert(readFileSync(join(root, 'assets/css/site.css'), 'utf8').includes('prefers
 // Unannounced bundles and projects never appear, in any words (only fingerprints of the names are kept).
 for (const [file, html] of contents) assert(!mentionsPrivateName(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')), `${file.replace(root, '')}: names something the studio keeps private`);
 // Steam news and patch notes: the version follows Steam's newest patch post, and nothing held back slips through.
-assert.equal(site.version, currentVersion(steamData.posts, site.version), 'Displayed version must follow the newest Steam patch post');
+assert.equal(site.version, newerVersion(currentVersion(steamData.posts), studioVersion), 'Displayed version must be the newer of the newest Steam patch post and the studio\'s own version');
 assert(game.includes(`Version ${site.version} is the current public version on Steam.`) && game.includes('href="news.html#patch-notes"'), 'Game page must show the current version and link to the patch notes');
 const newsPage = read('news.html');
 if (latestPatch) assert(newsPage.includes('id="patch-notes"') && newsPage.includes(`data-steam-gid="${latestPatch.gid}"`) && newsPage.includes(latestPatch.url), 'News page must show the newest Steam patch notes');

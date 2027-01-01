@@ -3,6 +3,16 @@
   "source": "Steam Community Announcements (ISteamNews GetNewsForApp)",
   "posts": [
     {
+      "gid": "1852363463783493",
+      "title": "v2.0.20.1 — Clearer Battles, Less Waiting!",
+      "date": "2026-12-31T22:16:22.000Z",
+      "url": "https://store.steampowered.com/news/app/4999100/view/661629802033188478",
+      "tags": [
+        "patchnotes"
+      ],
+      "contents": "Thanks to everyone who shared their feedback with us! Today's update makes MegaBlast Mayhem easier to follow and more enjoyable.\n[h2]🎮 Improved Gameplay Visibility[/h2]\n[list]\n[*]Larger fighters for improved visibility.\n[*]Color-coded P1–P4 indicators above each fighter.\n[*]Reduced arena floor contrast for clearer battles.\n[*]Customizable Player Indicators in Settings.\n[/list]\n[h2]💥 Less Waiting, More Playing[/h2]\n[list]\n[*]Choose Watch Bots or Restart Match when all human players are eliminated and multiple bots remain.\n[*]Restart confirmation prevents accidental restarts.\n[*]Dynamic keyboard and controller prompts.\n[/list]\n[h2]🎨 Fighter Art Improvements[/h2]\n[list]\n[*]Restored Kiri and Wren's original animation artwork for improved visual consistency.\n[/list]\n[h2]🏆 Bug Fixes[/h2]\n[list]\n[*]Fixed an issue preventing players from unlocking the Precision Blast achievement.\n[*]Preserved existing saves, achievements, and expansion compatibility.\n[/list]\nThank you for supporting PhoenixGold Game Studios!\n[b]See you in the arena! 💣[/b]"
+    },
+    {
       "gid": "1852363463728969",
       "title": "🎄 Winter Festival, Sylvaria Launch & Steam Deck — v2.0.20!",
       "date": "2026-12-17T11:39:26.000Z",
